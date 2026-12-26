@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import { EnquiryButton } from '@/components/ui/button-link';
-import { getSiteContent } from '@/lib/api';
+import { getSiteContentOrEmpty } from '@/lib/api';
 import { getEnquiryLink } from '@/lib/enquiry';
 import { navigation } from '@/lib/navigation';
 import { Logo } from './logo';
 import { MobileMenu } from './mobile-menu';
 
 export async function SiteHeader() {
-  const enquiry = getEnquiryLink((await getSiteContent()).whatsappNumber);
+  const enquiry = getEnquiryLink((await getSiteContentOrEmpty()).whatsappNumber);
 
   return (
     <header className="bg-ivory">

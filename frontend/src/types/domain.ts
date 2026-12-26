@@ -1,83 +1,52 @@
-// Agreed types: docs/API_AND_DATABASE_CONTRACTS.md section 8.1.
+// What the pages work with. src/lib/api/from-api.ts turns backend responses into these.
 
-export type AvailabilityStatus = 'available' | 'enquiry_only' | 'unavailable';
+import type { AvailabilityStatus } from './api';
 
 export interface MediaAsset {
   id: string;
   url: string;
   altText: string;
-  width: number;
-  height: number;
-  isCover?: boolean;
-  displayOrder: number;
 }
 
 export interface SofaCategory {
   id: string;
   slug: string;
   name: string;
-  description: string;
+  description: string | null;
   coverImage: MediaAsset | null;
   availabilityStatus: AvailabilityStatus;
   isFeatured: boolean;
   displayOrder: number;
 }
 
-export interface MaterialColourVariant {
+export interface MaterialColour {
   id: string;
-  slug: string;
   name: string;
   swatchHex: string;
-  sampleImageUrl: string | null;
-  sampleImageAlt: string | null;
-  pbrAlbedoUrl: string | null;
-  availabilityStatus: AvailabilityStatus;
 }
 
-export interface MaterialWithVariants {
+export interface Material {
   id: string;
   slug: string;
   name: string;
-  description: string;
-  careNotes: string | null;
-  textureImageUrl: string;
-  textureImageAlt: string;
-  closeupImageUrl: string | null;
-  closeupImageAlt: string | null;
-  pbrMaps: {
-    normalUrl: string | null;
-    roughnessUrl: string | null;
-    aoUrl: string | null;
-    sheenUrl: string | null;
-    tilingScale: { u: number; v: number } | null;
-  } | null;
-  availabilityStatus: AvailabilityStatus;
-  variants: MaterialColourVariant[];
+  description: string | null;
+  texture: MediaAsset | null;
+  variants: MaterialColour[];
 }
-
-// Draft types: proposed in docs/API_REQUIREMENTS.md, not yet agreed.
 
 export interface SofaModelSummary {
   id: string;
   slug: string;
   name: string;
   referenceCode: string;
-  categorySlug: string;
-  categoryName: string;
-  shortDescription: string;
+  categoryName: string | null;
   coverImage: MediaAsset | null;
-  isCustomisable: boolean;
-  availabilityStatus: AvailabilityStatus;
-  has3dAsset: boolean;
 }
 
 export interface CustomerProject {
   id: string;
-  slug: string;
   title: string;
-  description: string;
-  categoryName: string;
-  modelName: string | null;
+  categoryName: string | null;
   materialName: string | null;
   colourName: string | null;
   coverImage: MediaAsset;
@@ -87,7 +56,6 @@ export interface Testimonial {
   id: string;
   quote: string;
   customerDisplayName: string | null;
-  projectSlug: string | null;
 }
 
 export interface SiteContentPublic {

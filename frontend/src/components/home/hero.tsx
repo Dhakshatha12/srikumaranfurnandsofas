@@ -9,20 +9,16 @@ type HeroImage = NonNullable<SiteContentPublic['heroImage']>;
 
 /** Serves a different crop to phones, so the sofa stays whole on a tall screen. */
 function HeroPicture({ image }: { image: HeroImage }) {
-  const common = { sizes: '100vw', loading: 'eager', fetchPriority: 'high' } as const;
+  const common = { fill: true, sizes: '100vw', loading: 'eager', fetchPriority: 'high' } as const;
   const wide = getImageProps({
     ...common,
     src: image.wide.url,
     alt: image.wide.altText,
-    width: image.wide.width,
-    height: image.wide.height,
   }).props;
   const tall = getImageProps({
     ...common,
     src: image.tall.url,
     alt: image.tall.altText,
-    width: image.tall.width,
-    height: image.tall.height,
   }).props;
 
   return (

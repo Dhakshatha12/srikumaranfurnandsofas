@@ -1,33 +1,79 @@
-import { getDataSource } from '@/lib/config';
+import { unstable_rethrow } from 'next/navigation';
+import { connection } from 'next/server';
+import { isSampleContent, resolveBackendUrl } from '@/lib/config';
 import * as sample from '@/mocks/content';
-import type { PaginatedResponse, SingleResponse } from '@/types/api';
+import type {
+  CategoryDto,
+  CustomerProjectDto,
+  MaterialDto,
+  PaginatedResponse,
+  ProductSummaryDto,
+  PublicSiteSettingDto,
+  SingleResponse,
+  TestimonialDto,
+} from '@/types/api';
 import type {
   CustomerProject,
-  MaterialWithVariants,
+  Material,
   SiteContentPublic,
   SofaCategory,
   SofaModelSummary,
   Testimonial,
 } from '@/types/domain';
 import { request } from './client';
+import { toCategory, toCreations, toMaterial, toModel, toSiteContent, toTestimonial } from './from-api';
 
-/** Returns sample content, or reads the API and unwraps its `data`. */
-async function read<T>(path: string, sampleContent: T): Promise<T> {
-  const source = getDataSource();
-  if (source.kind === 'sample') return sampleContent;
-  return (await request<SingleResponse<T> | PaginatedResponse<unknown>>(source.baseUrl, path)).data as T;
+const storage = process.env.NEXT_PUBLIC_SUPABASE_URL;
+
+/** Reads a list. Waits for a visitor first: the backend address does not exist while the site is being built. */
+async function read<T>(path: string): Promise<T[]> {
+  await connection();
+  const baseUrl = resolveBackendUrl(process.env.BACKEND_URL);
+  return (await request<SingleResponse<T[]> | PaginatedResponse<T>>(baseUrl, path)).data;
 }
 
-export const getSiteContent = () => read<SiteContentPublic>('/site-content', sample.siteContent);
+export async function getSiteContent(): Promise<SiteContentPublic> {
+  if (isSampleContent()) return sample.siteContent;
+  return toSiteContent(await read<PublicSiteSettingDto>('/site-settings'));
+}
 
-export const getCategories = () => read<SofaCategory[]>('/categories', sample.categories);
+/** For the header and footer, which must still appear when the backend is down. */
+export async function getSiteContentOrEmpty(): Promise<SiteContentPublic> {
+  try {
+    return await getSiteContent();
+  } catch (error) {
+    unstable_rethrow(error); // lets Next.js handle its own signals
+    console.error('Contact details could not be loaded for the header and footer.', error);
+    return toSiteContent([]);
+  }
+}
 
-export const getFeaturedModels = () =>
-  read<SofaModelSummary[]>('/models?featured=true&pageSize=4', sample.featuredModels);
+export async function getCategories(): Promise<SofaCategory[]> {
+  if (isSampleContent()) return sample.categories;
+  return (await read<CategoryDto>('/categories')).map((category) => toCategory(category, storage));
+}
 
-export const getMaterials = () => read<MaterialWithVariants[]>('/materials?availability=available', sample.materials);
+export async function getFeaturedModels(): Promise<SofaModelSummary[]> {
+  if (isSampleContent()) return sample.featuredModels;
+  const products = await read<ProductSummaryDto>('/products?featured=true&pageSize=4');
+  return products.map((product) => toModel(product, storage));
+}
 
-export const getFeaturedCreations = () =>
-  read<CustomerProject[]>('/creations?featured=true&pageSize=2', sample.creations);
+export async function getMaterials(): Promise<Material[]> {
+  if (isSampleContent()) return sample.materials;
+  return (await read<MaterialDto>('/materials')).map((material) => toMaterial(material, storage));
+}
 
-export const getTestimonials = () => read<Testimonial[]>('/testimonials?featured=true', sample.testimonials);
+export async function getFeaturedCreations(): Promise<CustomerProject[]> {
+  if (isSampleContent()) return sample.creations;
+  const [projects, categories] = await Promise.all([
+    read<CustomerProjectDto>('/projects?featured=true&pageSize=2'),
+    read<CategoryDto>('/categories'),
+  ]);
+  return toCreations(projects, categories, storage);
+}
+
+export async function getTestimonials(): Promise<Testimonial[]> {
+  if (isSampleContent()) return sample.testimonials;
+  return (await read<TestimonialDto>('/testimonials?featured=true')).map(toTestimonial);
+}

@@ -5,8 +5,6 @@ import { Photo } from '@/components/ui/photo';
 import { getFeaturedCreations, getSiteContent } from '@/lib/api';
 import { getEnquiryLink } from '@/lib/enquiry';
 
-export const revalidate = 300;
-
 export const metadata: Metadata = {
   title: 'About us',
   description: 'Sri Kumaran Furn and Sofas makes ready-made and custom sofas.',
