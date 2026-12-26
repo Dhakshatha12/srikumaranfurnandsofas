@@ -1,14 +1,14 @@
 # Sri Kumaran Furn and Sofas
 
-> **Crafting Comfort Since [CONFIRM YEAR: 2000 OR 2018]**
+> **Crafting Comfort Since 1999**
 
 **Restructured Project Plan & Single Source of Truth — Documentation Hub**
 
 | Field | Value |
 | :--- | :--- |
 | **Business** | Sri Kumaran Furn and Sofas |
-| **Tagline** | Crafting Comfort Since `[CONFIRM: 2000 OR 2018]` *(see discrepancy notice below)* |
-| **Established** | `[CONFIRM: 2000 OR 2018]` *(prior docs: 2018 · latest backend prompt: 2000)* |
+| **Tagline** | Crafting Comfort Since `1999` *(see discrepancy notice below)* |
+| **Established** | `1999` *(prior docs: 2018 · latest backend prompt: 2000)* |
 | **Business Type** | Sofa Manufacturing & Customisation Business (**not** a retail showroom) |
 | **Product Model** | Premium Digital Showcase, 3D Customisation Experience & WhatsApp Enquiry Platform |
 | **Root Structure** | `frontend/` (Elango) · `backend/` (Dhakshatha) · `database/` (Dhakshatha) · `docs/` (Shared) |
@@ -20,9 +20,9 @@
 
 ---
 
-> **Important Discrepancy Notice — Established Year (`2000` vs `2018`)**
+> **Confirmed Business Detail — Established Year: 1999**
 >
-> Earlier project documents (`2a5dc90`, `8b56f77`) recorded **Established: 2018** (*"Crafting Comfort Since 2018"*), while the backend preparation brief specifies **Established: 2000** (*"Crafting Comfort Since 2000"*). Neither year is hardcoded in `database/` or `backend/` — both are stored as configurable `site_settings` keys (`business.established_year`, `business.tagline`) pending confirmation from the Sri Kumaran Furn and Sofas owners.
+> The business owner has confirmed **1999** as the official establishment year. Use **“Crafting Comfort Since 1999”** consistently in the website, metadata, documentation, and brand assets. The year is maintained as configurable site content where appropriate, but its approved value is 1999.
 
 > **Live Supabase Gate:** The hosted Supabase project has **NOT** been connected, modified, or migrated. Do **not** run production SQL or deploy `DATA_SOURCE=supabase` until [docs/SUPABASE_CONNECTION_CHECKLIST.md](./docs/SUPABASE_CONNECTION_CHECKLIST.md) and [docs/PRODUCTION_MIGRATION_PLAN.md](./docs/PRODUCTION_MIGRATION_PLAN.md) gates pass.
 
@@ -72,7 +72,7 @@ Inspection of the repository at commit `2a5dc90` confirmed:
 
 ## 2. Project Overview
 
-**Sri Kumaran Furn and Sofas** (established **2018**) is a sofa manufacturing and customisation business offering:
+**Sri Kumaran Furn and Sofas** (established **1999**) is a sofa manufacturing and customisation business offering:
 
 - Sofa manufacturing.
 - Customised sofa manufacturing.
@@ -103,8 +103,8 @@ This website is **not** a conventional furniture e-commerce store. Its sole conv
 | Attribute | Confirmed Value |
 | :--- | :--- |
 | **Business Name** | Sri Kumaran Furn and Sofas |
-| **Tagline** | Crafting Comfort Since 2018 |
-| **Year Established** | 2018 |
+| **Tagline** | Crafting Comfort Since 1999 |
+| **Year Established** | 1999 |
 | **Business Type** | Manufacturing business (**not** a retail showroom) |
 | **Core Services** | Sofa manufacturing, customised sofa manufacturing, ready-made sofa collections |
 | **Photography Policy** | Authentic business photographs supplied by the owner |
@@ -140,7 +140,7 @@ See **[docs/TEAM_RESPONSIBILITIES.md](./docs/TEAM_RESPONSIBILITIES.md)** for the
 | # | Module | Description | Frontend | Backend | Status |
 | :---: | :--- | :--- | :---: | :---: | :---: |
 | 1 | **Premium Homepage** | Editorial brand presentation, featured collections, material/3D highlights, CTAs | Elango | Dhakshatha (featured/content APIs) | `NOT STARTED` |
-| 2 | **Company Introduction & About Us** | Verified story since 2018 (no showroom phrasing, no manufacturing process section) | Elango | Dhakshatha (site content API) | `NOT STARTED` |
+| 2 | **Company Introduction & About Us** | Verified story since 1999 (no showroom phrasing, no manufacturing process section) | Elango | Dhakshatha (site content API) | `NOT STARTED` |
 | 3 | **Sofa Categories** | Extensible, admin-managed categories with configurable availability | Elango | Dhakshatha (schema, API, RLS) | `NOT STARTED` |
 | 4 | **Sofa Catalogue** | Category/filter listings for ready-made and custom sofa models | Elango | Dhakshatha (query/filter API) | `NOT STARTED` |
 | 5 | **Individual Product Details** | Specifications (verified only), configurations, material compatibility, WhatsApp CTA | Elango | Dhakshatha (detail API) | `NOT STARTED` |
@@ -238,7 +238,7 @@ Resolve the **Phase 1 technical decisions** before starting implementation. Owne
 | **B6** | Priority sofa models for initial 3D visualiser launch + reference dimensions/photos (or existing CAD/Blender files). |
 | **B7** | Production domain, Privacy Policy, and Terms (colour variance notice, non-binding enquiry notice, enquiry logging notice if `D14` is enabled). |
 | **B8** | Authorised administrator email list and MFA onboarding plan. |
-| **B9** | Final approval of About narrative (since 2018), Higgsfield visual usage approval (if any), and confirmation that "Our Manufacturing Process" stays excluded. |
+| **B9** | Final approval of About narrative (since 1999), Higgsfield visual usage approval (if any), and confirmation that "Our Manufacturing Process" stays excluded. |
 
 ---
 
@@ -253,4 +253,4 @@ Implementation begins **only after** both developers review the complete documen
 
 ---
 
-*Sri Kumaran Furn and Sofas — Crafting Comfort Since 2018*
+*Sri Kumaran Furn and Sofas — Crafting Comfort Since 1999*
