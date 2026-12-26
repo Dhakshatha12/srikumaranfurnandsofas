@@ -1,22 +1,9 @@
 // What the pages work with. src/lib/api/from-api.ts turns backend responses into these.
 
-import type { AvailabilityStatus } from './api';
-
 export interface MediaAsset {
   id: string;
   url: string;
   altText: string;
-}
-
-export interface SofaCategory {
-  id: string;
-  slug: string;
-  name: string;
-  description: string | null;
-  coverImage: MediaAsset | null;
-  availabilityStatus: AvailabilityStatus;
-  isFeatured: boolean;
-  displayOrder: number;
 }
 
 export interface MaterialColour {
@@ -30,6 +17,7 @@ export interface Material {
   slug: string;
   name: string;
   description: string | null;
+  care: string | null;
   texture: MediaAsset | null;
   variants: MaterialColour[];
 }
@@ -39,13 +27,25 @@ export interface SofaModelSummary {
   slug: string;
   name: string;
   referenceCode: string;
+  categorySlug: string | null;
   categoryName: string | null;
   coverImage: MediaAsset | null;
 }
 
+export interface SofaModel extends SofaModelSummary {
+  description: string | null;
+  photos: MediaAsset[];
+  /** For example "Width: 220 cm". */
+  details: { label: string; value: string }[];
+  fabrics: { id: string; name: string; colour: string | null; hex: string | null }[];
+}
+
 export interface CustomerProject {
   id: string;
+  slug: string;
   title: string;
+  description: string | null;
+  photos: MediaAsset[];
   categoryName: string | null;
   materialName: string | null;
   colourName: string | null;
@@ -59,14 +59,13 @@ export interface Testimonial {
 }
 
 export interface SiteContentPublic {
-  /** Null until the family confirms it. Nothing on the site may guess it. */
-  foundedYear: number | null;
-  heroImage: { wide: MediaAsset; tall: MediaAsset } | null;
-  whatsappNumber: string | null;
+  foundedYear: number;
+  whatsappNumber: string;
   contact: {
-    phone: string | null;
+    phone: string;
     email: string | null;
-    addressLines: string[];
+    addressLines: readonly string[];
+    /** One line from the backend, which replaces the week in content/business.ts. */
     openingHours: string | null;
   };
 }

@@ -2,7 +2,7 @@
 
 | | |
 | :--- | :--- |
-| **Status** | Draft for approval. No website code exists yet. |
+| **Status** | Public pages built. Admin screens, privacy and terms are not. |
 | **Date** | 26 December 2026 |
 | **Written for** | Elango (frontend) and Dhakshatha (backend) |
 | **Builds on** | [README](../README.md) · [Architecture](./ARCHITECTURE.md) · [API contracts](./API_AND_DATABASE_CONTRACTS.md) · [Roadmap](./ROADMAP.md) |
@@ -39,11 +39,11 @@ A premium showcase website for a sofa manufacturer. Customers look at sofas, exp
 
 | # | Question | Until it is answered |
 | :---: | :--- | :--- |
-| F1 | **Which founding year is correct?** The logo says 1999, the master prompt says 2000 and the README says 2018. | No page shows a year, and we use a version of the logo without the "Since" line. |
-| F2 | WhatsApp number and any public contact details | Enquiry works with sample data only. Contact shows nothing unverified. |
-| F3 | Which sofa types are actually made, with names and reference IDs | Sample catalogue, clearly labelled |
-| F4 | Real photos of sofas, fabrics and finished projects | Labelled placeholders |
-| F5 | One or two sofas to model in 3D first, with measurements and photos from all sides | The 3D page is built with a plain test model that never goes live |
+| F1 | **Which founding year is correct?** | Answered: 1999, as in the logo. |
+| F2 | Is +91 99940 93379 on WhatsApp? Are the address and hours right? | The site shows what the business's own Google listing shows. All of it is in `frontend/src/content/business.ts`, and settings saved in the backend replace it. |
+| F3 | Can every shape, size range, arm, leg and fabric in the design tool really be made? | They are drawn as designs to start from, never as stock. Ranges are in `frontend/src/lib/sofa/options.ts`. |
+| F4 | Real photos of sofas, fabrics and finished projects | Pictures are 3D drawings, and the site says so. Our Creations links to the Google page. |
+| F5 | Photos and measurements of real models, to compare with the 3D drawing | The 3D sofa follows common upholstery sizes |
 | F6 | Is the family comfortable with how the vel is used (section 5.5)? | We follow the careful rules in that section |
 
 ### From Dhakshatha
@@ -102,10 +102,11 @@ Published versions checked on 26 December 2026.
 
 Calm ivory rooms, deep teal for authority, and gold used the way a craftsman uses brass: thin, and only where it matters. Photographs of sofas and fabric carry the pages, so the interface around them stays quiet.
 
-Two ideas make the site recognisably this brand:
+Three ideas make the site recognisably this brand:
 
 1. **The gold line.** The logo has a fine gold rule with a small diamond. That line opens major sections and draws itself in once.
 2. **The fabric band.** A full-width, close-up fabric photograph on the homepage. Choosing another fabric changes the whole band, so visitors feel the material before they read about it.
+3. **The tape measure.** The homepage asks how much wall the visitor has. Moving the marker redraws a 3D sofa to fill it. Every size on the site is set with the same control.
 
 ### 5.2 Colours
 
@@ -165,43 +166,17 @@ Privacy and Terms pages are added when the family approves the text. Testimonial
 
 ### 6.1 Homepage
 
-```text
-┌──────────────────────────────────────────────┐
-│ SK logo    Sofas  Materials  Creations  About│
-│                                      Enquire │
-├──────────────────────────────────────────────┤
-│                                              │
-│        [ one real sofa, full width ]         │
-│  Crafting Comfort                            │
-│  Explore sofas      Enquire on WhatsApp      │
-├──────────────────────────────────────────────┤
-│ ───◆───  Short introduction to the business  │
-├──────────────────────────────────────────────┤
-│ [ large category ]      [ category ]         │
-│                         [ category ]         │
-├──────────────────────────────────────────────┤
-│ Popular sofas: photo, name, reference        │
-├──────────────────────────────────────────────┤
-│▒▒▒▒▒▒▒▒▒ full-width fabric close-up ▒▒▒▒▒▒▒▒▒│
-│   Velvet   Linen   Bouclé   Leather          │
-├──────────────────────────────────────────────┤
-│ 3D preview (still image; opens the 3D page)  │
-├──────────────────────────────────────────────┤
-│ Our Creations: real customer projects        │
-├──────────────────────────────────────────────┤
-│ Testimonials (only if real ones exist)       │
-├──────────────────────────────────────────────┤
-│ Teal band: tell us about your sofa → WhatsApp│
-└──────────────────────────────────────────────┘
-```
+In order: hero, the wall slider with a live 3D sofa, shapes, fabric band, introduction with what the business does, finished sofas, testimonials, link to Google reviews, enquiry.
 
-A section with no real content is hidden, never filled with invented content. If there is no hero photo, the logo on teal takes its place.
+Finished sofas and testimonials come only from the backend. Without them, those sections are left out.
 
 ### 6.2 Sofa categories and one sofa
 
 Categories come from the API, so the family can add or remove them: L-shaped, U-shaped, two-seater, three-seater, recliner, designer and custom. Only the types the business really supplies are shown.
 
-**One sofa page:** photo gallery with zoom, then name, reference ID, category and description. Below that: dimensions if verified, configurations, materials and colours. The visitor's choices carry into the enquiry. "View in 3D" appears only when a model exists. On phones, the enquiry button stays within reach at the bottom.
+**Two kinds of sofa share these pages.** Models from the backend have photographs and come first. The designs in `frontend/src/content/designs.ts` are drawn in 3D and are always there to start from. If both use the same address, the drawn design wins, so product slugs must differ from the ones in that file.
+
+**One sofa page:** pictures, a 3D view for drawn designs, description, details, fabrics and the enquiry. A drawn design can be opened in the design tool to change it.
 
 ### 6.3 Fabric and Material Studio
 
@@ -222,30 +197,23 @@ Choosing a fabric shows its description, care notes and colours. A note always s
  On phones the choices move below the sofa.
 ```
 
-- Drag to rotate and pinch or scroll to zoom, within limits. The view buttons do the same for keyboard users.
-- Sofas are real 3D models (GLB files) with realistic surface materials (PBR textures).
-- Fabric and colour change those materials directly. This is not image recolouring.
-- The choice is kept in the page address, so it can be shared without an account.
-- Fabric changes apply only to the parts the API marks as customisable. Legs and frame stay as they are.
-
-| Problem | What the visitor sees |
-| :--- | :--- |
-| Model still loading | Still photo with progress |
-| Model fails to load | Still photo, "Try again", and the enquiry button |
-| Phone or browser cannot show 3D | Still photo, fabric choices and the enquiry button |
-| No 3D models published | No links to 3D anywhere on the site |
-
-**Proposed limits per sofa, to agree with Dhakshatha:** file under 5 MB, under 100,000 triangles, Meshopt compression, KTX2 textures.
+- The sofa is built from its measurements in the browser (`frontend/src/lib/sofa/geometry.ts`), so shape and size can change, not only colour. No model files are needed.
+- Fabrics are real surface materials with their own relief and sheen. This is not image recolouring.
+- The still pictures are rendered in Blender from the same geometry (`frontend/scripts/render/`), so a picture and the 3D view always show the same sofa.
+- Drag to turn. Buttons give the front, side, back and top views and move closer, so no gesture is required. The page still scrolls when a finger moves over the sofa.
+- The whole design is kept in the page address, so it can be shared without an account and is still there on going back.
+- Sizes can also be set one centimetre at a time, and "Start again" can be undone.
+- Where 3D cannot run, a still picture takes its place and every choice still works. If it only failed to load, it can be tried again.
+- The API can also describe GLB models. Nothing on the site uses them yet.
 
 ### 6.5 WhatsApp enquiry
 
-1. The visitor taps Enquire. A drawer opens with their choices already filled in.
-2. They can add a message of up to 500 characters.
-3. They tap "Preview message". The API returns the exact text and the WhatsApp link.
-4. They read it and tap "Open WhatsApp", which is an ordinary link.
-5. They press send themselves, inside WhatsApp.
+1. The visitor taps "Ask about this sofa". A drawer opens with their choices already in the message.
+2. They can add a question of up to 500 characters and their name. The message updates as they type.
+3. They tap "Open WhatsApp", which is an ordinary link.
+4. They press send themselves, inside WhatsApp.
 
-Step 4 is a real link because phones often block a new window that opens after a delay. If the API fails, the drawer keeps what the visitor typed and offers a retry. Empty fields are left out of the message.
+The message is written in the browser, so an enquiry never depends on the API. When the backend is on, the site also records which sofa was asked about. The name and question are not sent to it.
 
 ---
 
@@ -264,11 +232,10 @@ All requests go through one typed client. Pages never call Supabase tables direc
 
 **Freshness (Proposed):** public pages are cached for a few minutes, so an admin change appears shortly after saving. This avoids giving the frontend a private refresh key.
 
-### 7.2 Sample data
+### 7.2 Without the backend
 
-- It lives in `frontend/src/mocks/`, matches the API types and is switched on by a setting.
-- Whenever it is on, every page shows a "Sample content" ribbon and search engines are told not to index the site.
-- With sample data off and no backend address, pages show an error, never samples. This cannot be checked during the build, because Vercel only provides the address when the site runs.
+- `NEXT_PUBLIC_USE_SAMPLE_DATA=true` runs the site on its own content, without calling the backend. Search engines are then told not to index it. No invented products, projects or reviews exist anywhere in the site.
+- With the backend on but failing, pages still appear with the site's own content, and the failure is logged. Only the page of a single backend product shows an error.
 
 ### 7.3 Gaps in the current API contract
 
@@ -278,7 +245,7 @@ All requests go through one typed client. Pages never call Supabase tables direc
 
 `frontend/.env.example` lists them. `BACKEND_URL` is read only on the server, while the site runs. On Vercel the service binding provides it, so nobody sets it there. Browser requests use `/api/v1/...` on the same domain.
 
-**Proposed addition:** `NEXT_PUBLIC_SITE_URL` for correct sharing and search links. The frontend never holds a secret key.
+Search and sharing links use the address Vercel gives the project. The frontend never holds a secret key.
 
 ---
 
@@ -286,19 +253,25 @@ All requests go through one typed client. Pages never call Supabase tables direc
 
 ```text
 frontend/
-├── public/brand/          Logo files
+├── public/                Logo, pictures, fabric textures for 3D
+├── scripts/render/        Makes the pictures and textures (Blender and Python)
 ├── src/
-│   ├── app/               Pages, plus loading and error screens
-│   ├── components/
-│   │   ├── ui/            Buttons, drawer, photo viewer
-│   │   ├── layout/        Header, footer, mobile menu
-│   │   └── home/ sofas/ materials/ visualiser/
-│   │       creations/ enquiry/ admin/
+│   ├── app/               Pages
+│   ├── components/        Grouped by page, plus ui/, layout/ and three/
+│   ├── content/           Business facts, designs, fabrics, picture list
 │   ├── lib/api/           Typed API client
-│   ├── lib/visualiser/    3D helpers
-│   ├── mocks/             Sample data
+│   ├── lib/sofa/          The sofa: options, geometry, surfaces
 │   └── types/             Types matching the API contract
-└── tests/                 Unit and browser tests
+└── tests/                 Browser tests with a stand-in backend
+```
+
+To redo the pictures after changing the geometry, from `frontend/`:
+
+```text
+python scripts/render/textures.py public/fabrics
+node scripts/render/export.mts <models>
+blender -b --factory-startup -P scripts/render/render.py -- <models> <renders>
+python scripts/render/pack.py <renders> public/images
 ```
 
 ---
@@ -308,13 +281,13 @@ frontend/
 | Area | Requirement |
 | :--- | :--- |
 | Speed | Largest content within 2.5 s, response to taps within 200 ms, layout shift below 0.1 |
-| 3D | No 3D code downloaded on any page outside `/visualiser` |
+| 3D | Loaded only when a 3D view comes into sight, and never needed to read a page |
 | Accessibility | WCAG 2.1 AA, full keyboard use, visible focus, reduced motion |
-| Screens | Checked at 375, 768, 1280 and 1536 px with no sideways scrolling |
+| Screens | Checked from 320 to 1920 px with no sideways scrolling |
 | Browsers | Chrome, Safari and Firefox engines, plus one real mid-range phone |
 | States | Every data view has loading, empty and error versions. If the API fails during a refresh, visitors keep seeing the last good page |
 
-**Automated tests cover:** browsing from home to a sofa, filtering, fabric choice, the full enquiry flow including API failure, 3D fallback, mobile menu by keyboard, and the "no 3D code elsewhere" rule.
+**Automated tests cover:** browsing from home to a sofa, filtering, fabric choice, the full enquiry flow, every link, the site without a backend, the mobile menu by keyboard, and phone use (touch sizes, the way back, the keyboard, slow and failed loading). The results of the last full check are in [audit-2026-12](audit-2026-12/README.md).
 
 ---
 
@@ -332,7 +305,7 @@ Each stage ends with a pull request, screenshots at phone and desktop size, and 
 | 6 | 3D visualiser | Works on a real phone, and every fallback in 6.4 is tested |
 | 7 | Admin screens, then final checks | Needs Dhakshatha's login and admin APIs |
 
-Stages 1–6 can be built on sample data. A stage is not "live" until it runs on the real API with real content.
+Stages 1–6 are built. A stage is not "live" until it runs on the real API with real content.
 
 **Branches:** work happens on `feature/elango-frontend`, with pull requests into `develop`. Nothing is pushed straight to `main`.
 
@@ -343,9 +316,7 @@ Stages 1–6 can be built on sample data. A stage is not "live" until it runs on
 | Risk | Response |
 | :--- | :--- |
 | Real photos arrive late | Pages are designed to hide empty sections. Photos are the biggest influence on whether the site feels premium, so start collecting them now. |
-| No 3D models exist | 3D is stage 6 and the site can launch without it |
-| API and frontend types drift apart | Contract changes need both approvals; sample data is checked against the same types |
-| The founding year changes the logo | Launch assets use the logo without a year until F1 is answered |
+| API and frontend types drift apart | Contract changes need both approvals |
 
 ---
 

@@ -33,4 +33,12 @@ describe('request', () => {
     respond('<html>Login</html>', { status: 200 });
     await expect(request('https://api.test', '/models')).rejects.toBeInstanceOf(ApiError);
   });
+
+  it('gives up on a backend that never answers', async () => {
+    const timeout = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(AbortSignal.abort(new DOMException('Too slow', 'TimeoutError')));
+    vi.stubGlobal('fetch', (_: string, { signal }: RequestInit) => new Promise((_done, fail) => signal!.aborted && fail(signal!.reason)));
+    await expect(request('https://api.test', '/categories')).rejects.toMatchObject({ name: 'TimeoutError' });
+    expect(timeout.mock.calls[0]![0]).toBeLessThanOrEqual(10_000);
+    timeout.mockRestore();
+  });
 });

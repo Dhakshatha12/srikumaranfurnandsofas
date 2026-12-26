@@ -1,41 +1,50 @@
-import Link from 'next/link';
 import { EnquiryButton } from '@/components/ui/button-link';
-import { getSiteContentOrEmpty } from '@/lib/api';
+import { SiteLink } from '@/components/ui/site-link';
+import { getSiteContent } from '@/lib/api';
 import { getEnquiryLink } from '@/lib/enquiry';
 import { navigation } from '@/lib/navigation';
+import { HeaderFrame } from './header-frame';
 import { Logo } from './logo';
 import { MobileMenu } from './mobile-menu';
+import { NavLink } from './nav-link';
 
 export async function SiteHeader() {
-  const enquiry = getEnquiryLink((await getSiteContentOrEmpty()).whatsappNumber);
+  const { whatsappNumber, contact, foundedYear } = await getSiteContent();
+  const enquiry = getEnquiryLink(whatsappNumber);
 
   return (
-    <header className="bg-ivory">
+    <HeaderFrame>
       <div className="shell flex h-20 items-center justify-between gap-8 lg:h-24">
-        <Link href="/" aria-label="Sri Kumaran Furn and Sofas, home">
-          <Logo on="light" />
-        </Link>
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-9">
-            {navigation
-              .filter(({ href }) => href !== '/contact')
-              .map(({ href, label }) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className="inline-flex min-h-12 items-center decoration-gold decoration-1 underline-offset-8 hover:underline"
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
+        <SiteLink href="/">
+          <Logo on="light" foundedYear={foundedYear} />
+          <span className="sr-only">, home</span>
+        </SiteLink>
+        <nav aria-label="Main" className="hidden xl:block">
+          <ul className="flex items-center gap-7">
+            {navigation.map(({ href, label }) => (
+              <li key={href}>
+                <NavLink href={href} className="inline-flex min-h-12 min-w-11 items-center">
+                  {label}
+                </NavLink>
+              </li>
+            ))}
             <li>
               <EnquiryButton link={enquiry} tone="teal" />
             </li>
           </ul>
         </nav>
-        <MobileMenu logo={<Logo on="dark" />} enquiry={<EnquiryButton link={enquiry} tone="champagne" />} />
+        <MobileMenu
+          logo={<Logo on="dark" foundedYear={foundedYear} />}
+          enquiry={
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <EnquiryButton link={enquiry} tone="champagne" />
+              <a href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`} className="inline-flex min-h-12 items-center">
+                Call {contact.phone}
+              </a>
+            </div>
+          }
+        />
       </div>
-    </header>
+    </HeaderFrame>
   );
 }

@@ -1,30 +1,31 @@
-import Link from 'next/link';
 import type { EnquiryLink } from '@/lib/enquiry';
-
-const base =
-  'inline-flex min-h-12 items-center justify-center px-7 text-center font-medium transition-colors duration-200';
+import { SiteLink } from './site-link';
 
 const tones = {
-  teal: 'bg-teal text-ivory hover:bg-walnut',
-  champagne: 'bg-champagne text-teal-deep hover:bg-ivory',
+  teal: 'button-teal',
+  champagne: 'button-champagne',
+  outline: 'button-outline',
 } as const;
+export type ButtonTone = keyof typeof tones;
+
+/** A second colour is drawn across the button like cloth pulled over a frame (see globals.css). */
+export const buttonStyle = (tone: ButtonTone) => `button ${tones[tone]}`;
 
 interface ButtonLinkProps {
   href: string;
-  tone: keyof typeof tones;
+  tone: ButtonTone;
   children: React.ReactNode;
-  className?: string;
 }
 
-export function ButtonLink({ href, tone, children, className = '' }: ButtonLinkProps) {
+export function ButtonLink({ href, tone, children }: ButtonLinkProps) {
   return (
-    <Link href={href} className={`${base} ${tones[tone]} ${className}`}>
+    <SiteLink href={href} className={buttonStyle(tone)}>
       {children}
-    </Link>
+    </SiteLink>
   );
 }
 
-export function EnquiryButton({ link, tone }: { link: EnquiryLink; tone: keyof typeof tones }) {
+export function EnquiryButton({ link, tone }: { link: EnquiryLink; tone: ButtonTone }) {
   if (!link.external) {
     return (
       <ButtonLink href={link.href} tone={tone}>
@@ -33,7 +34,7 @@ export function EnquiryButton({ link, tone }: { link: EnquiryLink; tone: keyof t
     );
   }
   return (
-    <a href={link.href} target="_blank" rel="noopener noreferrer" className={`${base} ${tones[tone]}`}>
+    <a href={link.href} target="_blank" rel="noopener noreferrer" className={buttonStyle(tone)}>
       {link.label}
       <span className="sr-only"> (opens WhatsApp in a new tab)</span>
     </a>
