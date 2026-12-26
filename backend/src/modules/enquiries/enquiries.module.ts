@@ -127,26 +127,31 @@ class EnquiriesController {
 
     if (dto.productId) {
       const prod = await this.repo.getProductLookupById(dto.productId);
-      if (prod) {
-        modelName = prod.name;
-        referenceCode = prod.referenceCode;
-        categoryName = prod.categoryName;
+      if (!prod) {
+        throw new BadRequestException('Referenced product not found');
       }
+      modelName = prod.name;
+      referenceCode = prod.referenceCode;
+      categoryName = prod.categoryName;
     }
 
     if (dto.materialId) {
       const mat = await this.repo.getMaterialLookupById(dto.materialId);
-      if (mat) materialName = mat.name;
+      if (!mat) {
+        throw new BadRequestException('Referenced material not found');
+      }
+      materialName = mat.name;
     }
 
     if (dto.materialColorId) {
       const col = await this.repo.getColorLookupById(dto.materialColorId);
-      if (col) {
-        if (dto.materialId && col.materialId !== dto.materialId) {
-          throw new BadRequestException('Selected colour does not belong to the selected material');
-        }
-        colorName = col.name;
+      if (!col) {
+        throw new BadRequestException('Referenced material colour not found');
       }
+      if (dto.materialId && col.materialId !== dto.materialId) {
+        throw new BadRequestException('Selected colour does not belong to the selected material');
+      }
+      colorName = col.name;
     }
 
     const settings = await this.repo.getSiteSettings(['contact.whatsapp_number']);

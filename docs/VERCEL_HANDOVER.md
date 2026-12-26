@@ -1,5 +1,7 @@
 # Vercel setup: handover to Dhakshatha
 
+> **Post-integration update:** This document preserves Elango's original `0882d15` handover. The root **`vercel.json`** has since been added (pointing `backend` to NestJS `src/main.ts` with `framework: "nestjs"`), and `backend` now requires `SUPABASE_PUBLISHABLE_KEY` alongside `SUPABASE_URL` and `SUPABASE_SECRET_KEY` when `DATA_SOURCE=supabase`. Stub mode is permitted on `VERCEL_ENV=preview` (reserved Vercel system variable — do not override). No Vercel project has been created yet.
+
 Elango confirmed this setup on 26 December 2026. **Status: not added to the project and not deployed.** The file belongs
 to the infrastructure owner, so please review it, then add it as `vercel.json` in the repository root.
 

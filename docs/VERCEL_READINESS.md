@@ -1,5 +1,7 @@
 # Is the website ready for Vercel?
 
+> **Post-integration update:** This document preserves Elango's `0882d15` pre-integration snapshot. The NestJS 11 backend (`3ef315e`), root `vercel.json`, `supabase/` migrations, `/api/health`, malformed-URL `400` handling, Node `24.x` engine pin, `SUPABASE_PUBLISHABLE_KEY` enforcement, query validation, and GitHub Actions CI (`node-version: 24`) have since been integrated into `main` (PR #6 `94ced35` + follow-up audit fixes). Live Vercel Preview deployment remains blocked pending explicit approval for the first-deployment Production classification. See [deployment.md](./deployment.md) and [README.md](../README.md).
+
 Checked on 26 December 2026 by the frontend owner. The proposed setup itself is in [VERCEL_HANDOVER.md](VERCEL_HANDOVER.md), and the earlier page-by-page audit is in [audit-2026-12](audit-2026-12/README.md).
 
 **Status: CONDITIONALLY READY, issues remain.** The frontend builds, packages and runs correctly. No Vercel preview has been made, so nothing here is proof of how the site behaves on Vercel.

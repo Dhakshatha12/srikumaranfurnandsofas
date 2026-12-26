@@ -216,7 +216,12 @@ class AdminController {
   @HttpCode(HttpStatus.OK)
   planUpload(@Body() dto: PlanUploadDto) {
     const rules = BUCKET_RULES[dto.bucket];
-    if (dto.filename.includes('..') || dto.filename.includes('/') || dto.filename.includes('\\')) {
+    if (
+      dto.filename.includes('..') ||
+      dto.filename.includes('/') ||
+      dto.filename.includes('\\') ||
+      /[\u0000-\u001f\u007f]/.test(dto.filename)
+    ) {
       throw new BadRequestException('Unsafe filename');
     }
     const lower = dto.filename.toLowerCase();

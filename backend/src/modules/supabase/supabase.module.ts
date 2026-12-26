@@ -15,7 +15,12 @@ import { SupabaseRepository } from './supabase.repository';
       provide: DATA_REPOSITORY,
       useFactory: () => {
         const env = loadBackendEnv();
-        if (env.dataSource === 'supabase' && env.supabaseUrl && env.supabaseSecretKey) {
+        if (env.dataSource === 'supabase') {
+          if (!env.supabaseUrl || !env.supabasePublishableKey || !env.supabaseSecretKey) {
+            throw new Error(
+              'DATA_SOURCE=supabase requires SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY and SUPABASE_SECRET_KEY',
+            );
+          }
           return new SupabaseRepository(env.supabaseUrl, env.supabasePublishableKey, env.supabaseSecretKey);
         }
         return new StubRepository();

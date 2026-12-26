@@ -90,6 +90,20 @@ describe('Sri Kumaran Furn and Sofas NestJS API (Preview Integration)', () => {
     expect(previewEnv.enableSwagger).toBe(false);
   });
 
+  it('requires SUPABASE_PUBLISHABLE_KEY in supabase mode so public reads enforce RLS', () => {
+    expect(() =>
+      loadBackendEnv({
+        NODE_ENV: 'production',
+        VERCEL_ENV: 'production',
+        DATA_SOURCE: 'supabase',
+        SUPABASE_URL: 'https://proj.supabase.co',
+        SUPABASE_SECRET_KEY: 'placeholder',
+        CORS_ALLOWED_ORIGINS: 'https://example.invalid',
+        PUBLIC_SITE_URL: 'https://example.invalid',
+      }),
+    ).toThrow(/SUPABASE_PUBLISHABLE_KEY/);
+  });
+
   it('rejects missing prod origins/site URL and wildcard CORS in production', () => {
     expect(() =>
       loadBackendEnv({
@@ -97,6 +111,7 @@ describe('Sri Kumaran Furn and Sofas NestJS API (Preview Integration)', () => {
         VERCEL_ENV: 'production',
         DATA_SOURCE: 'supabase',
         SUPABASE_URL: 'https://proj.supabase.co',
+        SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_test',
         SUPABASE_SECRET_KEY: 'placeholder',
       }),
     ).toThrow(/CORS_ALLOWED_ORIGINS/);
@@ -107,6 +122,7 @@ describe('Sri Kumaran Furn and Sofas NestJS API (Preview Integration)', () => {
         VERCEL_ENV: 'production',
         DATA_SOURCE: 'supabase',
         SUPABASE_URL: 'https://proj.supabase.co',
+        SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_test',
         SUPABASE_SECRET_KEY: 'placeholder',
         CORS_ALLOWED_ORIGINS: 'https://example.invalid',
       }),
@@ -118,6 +134,7 @@ describe('Sri Kumaran Furn and Sofas NestJS API (Preview Integration)', () => {
         VERCEL_ENV: 'production',
         DATA_SOURCE: 'supabase',
         SUPABASE_URL: 'https://proj.supabase.co',
+        SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_test',
         SUPABASE_SECRET_KEY: 'placeholder',
         CORS_ALLOWED_ORIGINS: '*',
         PUBLIC_SITE_URL: 'https://example.invalid',
@@ -204,5 +221,44 @@ describe('Sri Kumaran Furn and Sofas NestJS API (Preview Integration)', () => {
       .expect(200);
     expect(admin.body.data.length).toBeGreaterThanOrEqual(1);
     expect(admin.body.data[0].enquiryChannel).toBe('whatsapp');
+  });
+
+  it('rejects repeated query parameters, nonexistent enquiry FKs, and control chars in upload filenames', async () => {
+    await request(app.getHttpServer()).get('/api/v1/products?q=a&q=b').expect(400);
+    await request(app.getHttpServer()).get('/api/v1/site-settings?keys=a&keys=b').expect(400);
+    await request(app.getHttpServer()).get('/api/v1/materials?type=a&type=b').expect(400);
+    await request(app.getHttpServer()).get('/api/v1/testimonials?featured=true&featured=false').expect(400);
+
+    await request(app.getHttpServer())
+      .post('/api/v1/enquiries')
+      .send({
+        productId: '99999999-9999-4999-8999-999999999999',
+        customerMessage: 'Checking nonexistent product reference',
+      })
+      .expect(400);
+
+    await request(app.getHttpServer())
+      .post('/api/v1/admin/uploads/plan')
+      .set('Authorization', 'Bearer admin-token')
+      .send({
+        bucket: 'product-images',
+        entityId: '20000000-0000-4000-8000-000000000001',
+        filename: 'sofa\u0000.jpg',
+        mimeType: 'image/jpeg',
+        fileSizeBytes: 1024,
+      })
+      .expect(400);
+
+    await request(app.getHttpServer())
+      .post('/api/v1/admin/uploads/plan')
+      .set('Authorization', 'Bearer admin-token')
+      .send({
+        bucket: 'product-images',
+        entityId: '20000000-0000-4000-8000-000000000001',
+        filename: 'sofa\n.jpg',
+        mimeType: 'image/jpeg',
+        fileSizeBytes: 1024,
+      })
+      .expect(400);
   });
 });

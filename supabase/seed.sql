@@ -1,5 +1,5 @@
 -- ============================================================================
--- File:    database/seeds/dev_seed.sql
+-- File:    supabase/seed.sql
 -- Purpose: SAFE DEVELOPMENT-ONLY SEED DATA (NOT FOR PRODUCTION!)
 -- Rules:
 --   - All rows are clearly prefixed with "DEV EXAMPLE" / "dev-example-".
@@ -12,7 +12,7 @@ BEGIN;
 
 -- ----------------------------------------------------------------------------
 -- Site settings placeholders (values pending owner confirmation)
--- NOTE: Established year discrepancy flagged: 2000 (latest prompt) vs 2018 (prior docs).
+-- NOTE: Established year discrepancy flagged: 1999 (frontend/family) vs 2000 (later prompts) vs 2018 (initial README).
 -- ----------------------------------------------------------------------------
 INSERT INTO public.site_settings (key, value, description, is_public)
 VALUES

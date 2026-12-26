@@ -59,8 +59,15 @@ export function loadBackendEnv(source: Record<string, string | undefined> = proc
     throw new Error(`Invalid DATA_SOURCE: "${rawSource}"`);
   }
 
-  if (rawSource === 'supabase' && (!source.SUPABASE_URL?.trim() || !source.SUPABASE_SECRET_KEY?.trim())) {
-    throw new Error('DATA_SOURCE=supabase requires SUPABASE_URL and SUPABASE_SECRET_KEY');
+  if (
+    rawSource === 'supabase' &&
+    (!source.SUPABASE_URL?.trim() ||
+      !source.SUPABASE_PUBLISHABLE_KEY?.trim() ||
+      !source.SUPABASE_SECRET_KEY?.trim())
+  ) {
+    throw new Error(
+      'DATA_SOURCE=supabase requires SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY and SUPABASE_SECRET_KEY',
+    );
   }
   // Stub mode is strictly forbidden in production; allowed on Vercel Preview (`VERCEL_ENV=preview`)
   // so preview deployments can run before Supabase migrations are approved.

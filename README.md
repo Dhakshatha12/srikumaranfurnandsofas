@@ -13,19 +13,17 @@
 | **Established** | `1999` |
 | **Business Type** | Sofa Manufacturing & Customisation Business (**not** a retail showroom) |
 | **Product Model** | Premium Digital Showcase, 3D Customisation Experience & WhatsApp Enquiry Platform |
-| **Root Structure** | `frontend/` (Elango) · `backend/` (Dhakshatha) · `database/` (Dhakshatha) · `docs/` (Shared) |
+| **Root Structure** | `frontend/` (Elango) · `backend/` (Dhakshatha) · `supabase/` (Dhakshatha) · `docs/` (Shared) |
 | **Frontend Owner** | **Elango** — Complete Frontend Development & Visual Experience (`feature/elango-*`) |
 | **Backend Owner** | **Dhakshatha** — Complete Backend, Database, Infrastructure & Technical Operations (`feature/backend-*`) |
-| **Repository** | `https://github.com/sivakumarelango10-art/srikumaranfurnandsofas` |
-| **Backend & DB State** | **`READY FOR CONTROLLED SUPABASE CONNECTION`** — **NOT** production-ready; live Supabase is **NOT** connected |
+| **Repository** | `https://github.com/Dhakshatha12/srikumaranfurnandsofas` |
+| **Backend & DB State** | NestJS 11 REST API integrated with `frontend/` (`VERCEL_ENV=preview` allows `DATA_SOURCE=stub`); live Supabase (`rhtwsbzixwzzxyikqdaz`) has **NO** migrations applied yet |
 | **Frontend State** | All public pages built and audited; admin screens not started. See the [frontend audit report](./docs/audit-2026-12/README.md) |
-| **Deployment** | Nothing is deployed yet |
+| **Deployment** | `vercel.json` & `.github/workflows/ci.yml` configured (Node 24); **nothing is deployed yet** (first deploy of a new Vercel project is classified as Production and requires explicit approval) |
 
 ---
 
-> **Confirmed Business Detail — Established Year: 1999**
->
-> The business owner has confirmed **1999** as the official establishment year. Use **“Crafting Comfort Since 1999”** consistently in website copy, metadata, documentation, and brand assets.
+> **Founding Year Note (Pending Final Confirmation):** `frontend/src/content/business.ts` currently uses **1999** (from the family / Google listing). Later planning prompts referenced `2000`, and the earliest README used `2018`. `frontend/` is intentionally left at **1999** and `supabase/seed.sql` / `StubRepository` keep `business.established_year` as `null`/omitted until the owners confirm the single canonical year.
 
 > **Live Supabase Gate:** The hosted Supabase project has **NOT** been connected, modified, or migrated. Do **not** run production SQL or deploy `DATA_SOURCE=supabase` until [docs/SUPABASE_CONNECTION_CHECKLIST.md](./docs/SUPABASE_CONNECTION_CHECKLIST.md) and [docs/PRODUCTION_MIGRATION_PLAN.md](./docs/PRODUCTION_MIGRATION_PLAN.md) gates pass.
 
@@ -46,11 +44,14 @@ npm run dev
 
 Then open http://localhost:3000.
 
-**Website with the backend** (example data, no Supabase needed). Start the backend in a second terminal:
+**Website with the backend** (NestJS stub data, no Supabase needed). Start the backend in a second terminal:
 
 ```powershell
 cd backend
-node src/server.ts
+npm ci
+Copy-Item .env.example .env
+npm run build
+npm start
 ```
 
 In `frontend/.env.local`, set these two values and restart the website:
@@ -79,23 +80,26 @@ Never set `BACKEND_URL` on Vercel, where the service binding provides it. Never 
 | Path | Purpose | Primary Audience |
 | :--- | :--- | :--- |
 | **[README.md](./README.md)** *(this file)* | Executive overview, ownership split, discrepancy notice, modules, open decisions & sign-off | Both developers & business owners |
-| **[backend/README.md](./backend/README.md)** | Zero-dependency TypeScript backend foundation, `.env.example`, commands & offline test suite | Dhakshatha + Elango (API integration) |
-| **[database/README.md](./database/README.md)** | Migration order, isolated local testing, first-admin provisioning & recovery | Dhakshatha |
-| **[database/SCHEMA.md](./database/SCHEMA.md)** | Complete ER diagram & field-by-field design for all **14 PostgreSQL tables** | Both developers |
-| **[database/STORAGE_POLICY_PLAN.md](./database/STORAGE_POLICY_PLAN.md)** | All **5 Supabase Storage buckets**, paths, MIME/size rules, public-bucket caveat & delivery | Dhakshatha + Elango |
-| **[docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)** | System architecture, stack choices, 3D visualiser & media architecture, environments & CI/CD | Both developers |
+| **[backend/README.md](./backend/README.md)** | NestJS 11 REST API backend, `.env.example`, commands & Jest/Supertest suite | Dhakshatha + Elango (API integration) |
+| **[supabase/README.md](./supabase/README.md)** | Migration order (`20261226000001..000005.sql`), isolated local testing, first-admin provisioning & recovery | Dhakshatha |
+| **[docs/database-design.md](./docs/database-design.md)** | Complete ER diagram & field-by-field design for all **15 PostgreSQL tables** (including `roles`) | Both developers |
+| **[supabase/STORAGE_POLICY_PLAN.md](./supabase/STORAGE_POLICY_PLAN.md)** | All **5 Supabase Storage buckets**, paths, MIME/size rules, public-bucket caveat & delivery | Dhakshatha + Elango |
+| **[docs/architecture.md](./docs/architecture.md)** | System architecture, NestJS + Next.js + Vercel Services stack, 3D visualiser & CI/CD | Both developers |
 | **[docs/TEAM_RESPONSIBILITIES.md](./docs/TEAM_RESPONSIBILITIES.md)** | Mandatory Elango (Frontend) vs Dhakshatha (Backend/Infra) ownership & handoffs | Both developers |
-| **[docs/API_AND_DATABASE_CONTRACTS.md](./docs/API_AND_DATABASE_CONTRACTS.md)** | API contract summary aligned to `backend/src/types/` and `database/migrations/` | Both developers |
+| **[docs/api-contract.md](./docs/api-contract.md)** | API contract summary aligned to `backend/src/` and `frontend/src/types/api.ts` | Both developers |
 | **[docs/SUPABASE_CONNECTION_CHECKLIST.md](./docs/SUPABASE_CONNECTION_CHECKLIST.md)** | Controlled step-by-step gates before connecting to a hosted Supabase project | Dhakshatha + Owners |
 | **[docs/PRODUCTION_MIGRATION_PLAN.md](./docs/PRODUCTION_MIGRATION_PLAN.md)** | Pre-flight backup, migration execution order, verification queries & rollback plan | Dhakshatha |
 | **[docs/FRONTEND_DESIGN.md](./docs/FRONTEND_DESIGN.md)** | How the website looks and behaves, and why | Elango |
+| **[docs/frontend-guide.md](./docs/frontend-guide.md)** | Current frontend integration guide (`BACKEND_URL`, relative `/api/v1/*`, Supabase SSR handoff) | Elango |
+| **[docs/backend-guide.md](./docs/backend-guide.md)** | NestJS backend module map, env validation, auth/RLS rules & local checks | Dhakshatha |
+| **[docs/deployment.md](./docs/deployment.md)** | Vercel multi-service deployment guide (`vercel.json`, bindings, env separation) | Dhakshatha |
 | **[docs/audit-2026-12/README.md](./docs/audit-2026-12/README.md)** | December 2026 frontend audit: findings, fixes, test results and what is still open | Both developers & owners |
-| **[docs/API_REQUIREMENTS.md](./docs/API_REQUIREMENTS.md)** | What the website still needs from the API | Dhakshatha |
-| **[docs/VERCEL_HANDOVER.md](./docs/VERCEL_HANDOVER.md)** | Proposed Vercel setup, waiting for review; not added or deployed | Dhakshatha |
-| **[docs/VERCEL_READINESS.md](./docs/VERCEL_READINESS.md)** | Is the website ready for Vercel: what was checked, fixed and still blocks a preview | Both developers |
+| **[docs/API_REQUIREMENTS.md](./docs/API_REQUIREMENTS.md)** | Historical list of frontend API requirements (aligned in NestJS backend) | Dhakshatha |
+| **[docs/VERCEL_HANDOVER.md](./docs/VERCEL_HANDOVER.md)** | Historical Vercel handover from `0882d15` (superseded by root `vercel.json`) | Dhakshatha |
+| **[docs/VERCEL_READINESS.md](./docs/VERCEL_READINESS.md)** | Historical Vercel readiness snapshot from `0882d15` (see top update banner) | Both developers |
 | **[docs/ROADMAP.md](./docs/ROADMAP.md)** | Staged Phase 0–12 plan with parallel tracks & completion criteria | Both developers & owners |
-| **[docs/GIT_COLLABORATION.md](./docs/GIT_COLLABORATION.md)** | Branching (`main`, `develop`, `feature/elango-*`, `feature/backend-*`), PRs & secret hygiene | Both developers |
-| **[docs/TESTING_AND_SECURITY.md](./docs/TESTING_AND_SECURITY.md)** | 13-point security checklist, RLS/DB testing, Vitest/Playwright strategy & release evidence gate | Both developers |
+| **[docs/git-workflow.md](./docs/git-workflow.md)** | Branching (`main`, `feature/elango-*`, `feature/backend-*`, `preview/*`), PRs & secret hygiene | Both developers |
+| **[docs/testing.md](./docs/testing.md)** | Testing strategy, security checklist, RLS/DB testing & Vitest/Playwright/Jest gates | Both developers |
 
 ---
 
@@ -104,10 +108,10 @@ Never set `BACKEND_URL` on Vercel, where the service binding provides it. Never 
 | Part | Done | Still to do |
 | :--- | :--- | :--- |
 | **Website** (`frontend/`) | Home, sofas, sofa shapes, sofa details, 3D design tool, fabrics, our creations, about, contact and the WhatsApp enquiry | Admin screens; privacy and terms pages; photo zoom; filters on our creations |
-| **Backend** (`backend/`) | Public reading endpoints, enquiries and the first admin endpoints, running on example data | Remaining admin endpoints; the backend findings in the [audit report](./docs/audit-2026-12/README.md) |
-| **Database** (`database/`) | Schema, access rules and storage plan, checked offline | Connecting and testing a real Supabase project |
-| **Content** | Business name, founding year, address and phone number confirmed | Real sofa and project photos; the owners' confirmation of shapes, fabrics, opening hours and the WhatsApp number |
-| **Deployment** | Vercel setup proposed; both services package together. [Conditionally ready](./docs/VERCEL_READINESS.md) | Review, approval, then a first deployment |
+| **Backend** (`backend/`) | NestJS 11 REST API covering `/api/health`, `/api/v1/health`, all 7 frontend endpoints (`/site-settings`, `/categories`, `/products[/:slug]`, `/materials`, `/projects[/:slug]`, `/testimonials`, `POST /enquiries`), `/visualizer`, Auth/RBAC guards & initial admin endpoints | Remaining admin CRUD endpoints; live Supabase verification |
+| **Database** (`supabase/`) | 5 SQL migrations (`15` tables incl. `roles`), RLS policies, `5` storage bucket policies & offline validator (`validate:sql`) | Applying approved migrations & RLS tests on hosted Supabase |
+| **Content** | Business name, address and phone number in `frontend/`; founding year (`1999`) pending final confirmation vs `2000`/`2018` | Real sofa and project photos; owner confirmation of founding year, shapes, fabrics, opening hours and WhatsApp number |
+| **Deployment** | Root `vercel.json` (Vercel Services: `frontend` + `backend`, `BACKEND_URL` binding) and GitHub Actions CI (`node-version: 24`) | Vercel project creation & first Preview approval (see [docs/deployment.md](./docs/deployment.md)) |
 
 Sofa pictures on the website are drawn from the same 3D model as the design tool. They are not photos of finished work, and the site says so.
 
@@ -211,10 +215,10 @@ The status is for the website. `BUILT` means it works on the website today, with
 | **Frontend & UI** | Next.js 16, React 19, TypeScript 6, Tailwind CSS 4, npm | Elango | In use |
 | **Motion & 3D** | Motion (formerly Framer Motion), Three.js, React Three Fiber | Elango (UI/engine) · Dhakshatha (asset prep/storage) | In use; GLB/glTF models planned |
 | **Offline Media Tooling** | Blender (sofa pictures, 3D asset prep) · Higgsfield (optional marketing visuals only) | Co-ordinated with owners | Blender in use; Higgsfield optional |
-| **Backend & Database** | TypeScript API on Node.js; Supabase (PostgreSQL, Auth, Storage, RLS) | Dhakshatha | API runs on example data; Supabase not connected |
-| **Testing & Quality** | Vitest, Playwright, ESLint, `tsc --noEmit`, security & DB/RLS tests | Shared (per layer) | In use; live database tests not started |
+| **Backend & Database** | NestJS 11 (`@nestjs/*@^11`), TypeScript 5.8, Node.js 24.x; Supabase (PostgreSQL, Auth, Storage, RLS) | Dhakshatha | Integrated in stub/preview mode; live Supabase migrations not applied |
+| **Testing & Quality** | Vitest, Playwright, Jest, Supertest, ESLint, `tsc --noEmit`, `validate:sql`, `npm audit`, GitHub Actions CI (Node 24) | Shared (per layer) | Active; live database/RLS tests pending migration approval |
 
-Full architectural rationale, rendering strategy, and open technology choices live in **[docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)**.
+Full architectural rationale, rendering strategy, and open technology choices live in **[docs/architecture.md](./docs/architecture.md)**.
 
 ---
 
@@ -236,7 +240,7 @@ Detailed tasks, dependencies, parallel tracks, and completion criteria live in *
 | :---: | :--- | :--- | :--- |
 | **0** | Existing project audit and documentation | Shared (Elango + Dhakshatha) | `IN PROGRESS` *(drafted; pending sign-off)* |
 | **1** | Architecture and shared contracts | Shared (lead: Dhakshatha) | `NOT STARTED` |
-| **2** | Design system and project foundation | Elango (design system) + Dhakshatha (repo/CI/env) | `DONE` (design system) · no CI yet |
+| **2** | Design system and project foundation | Elango (design system) + Dhakshatha (repo/CI/env) | `DONE` (design system + GitHub Actions CI on Node 24) |
 | **3** | Backend and Supabase foundation | Dhakshatha (Elango builds UI against mocks) | `IN PROGRESS` · Supabase not connected |
 | **4** | Homepage and company pages | Elango + Dhakshatha (content API) | `BUILT` · needs live data |
 | **5** | Sofa catalogue and product details | Elango + Dhakshatha (catalogue APIs) | `BUILT` · needs live data |

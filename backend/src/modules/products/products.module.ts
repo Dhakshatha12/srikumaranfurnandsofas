@@ -9,7 +9,7 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-import { IsIn, IsOptional } from 'class-validator';
+import { IsIn, IsOptional, IsString, MaxLength } from 'class-validator';
 import { PaginationQueryDto } from '../../common/dto/pagination.dto';
 import { DATA_REPOSITORY, type DataRepository } from '../supabase/repository.interface';
 
@@ -17,6 +17,8 @@ const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 class ProductListQueryDto extends PaginationQueryDto {
   @IsOptional()
+  @IsString()
+  @MaxLength(120)
   category?: string;
 
   @IsOptional()
@@ -32,6 +34,8 @@ class ProductListQueryDto extends PaginationQueryDto {
   availability?: 'available' | 'enquiry_only' | 'unavailable';
 
   @IsOptional()
+  @IsString()
+  @MaxLength(120)
   q?: string;
 
   @IsOptional()

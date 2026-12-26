@@ -58,10 +58,13 @@ export class SupabaseRepository implements DataRepository {
 
   constructor(
     supabaseUrl: string,
-    supabasePublishableKey: string | null,
+    supabasePublishableKey: string,
     supabaseSecretKey: string,
   ) {
-    this.publicClient = createClient(supabaseUrl, supabasePublishableKey ?? supabaseSecretKey, {
+    if (!supabasePublishableKey?.trim()) {
+      throw new Error('SUPABASE_PUBLISHABLE_KEY is required so public reads enforce PostgreSQL RLS');
+    }
+    this.publicClient = createClient(supabaseUrl, supabasePublishableKey, {
       auth: { autoRefreshToken: false, persistSession: false },
     });
     this.adminClient = createClient(supabaseUrl, supabaseSecretKey, {
@@ -207,7 +210,7 @@ export class SupabaseRepository implements DataRepository {
     if (query.customizable !== undefined) builder = builder.eq('is_customizable', query.customizable);
     if (query.availability) builder = builder.eq('availability_status', query.availability);
     if (query.q) {
-      const safe = query.q.replace(/[,()*]/g, ' ').trim();
+      const safe = query.q.replace(/[,()*"\\%]/g, ' ').trim();
       if (safe) builder = builder.or(`name.ilike.%${safe}%,reference_code.ilike.%${safe}%`);
     }
 

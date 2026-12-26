@@ -1,25 +1,19 @@
 # Frontend Guide (Elango) — Sri Kumaran Furn and Sofas
 
 > **Owner:** Elango — Complete Frontend & Visual Experience (`frontend/`)
-> **Stack Detected:** Next.js `^16.5.3` (App Router), React `^19.3.1`, TypeScript `^6.0.3`, Tailwind CSS `^4.3.5`, `motion ^15.0.3`, Vitest `^5.1.2`, Playwright `^1.66.1`.
-> **Current State:** Stages 1–2 implemented on `main` (`c2d1e9c`). Catalogue, Material Studio, "Our Creations" full pages, 3D visualiser (Three.js/R3F/Drei), and `/admin` UI are next.
+> **Stack Detected:** Next.js `^16.5.3` (App Router), React `^19.3.1`, TypeScript `^6.0.3`, Tailwind CSS `^4.3.5`, `motion ^15.0.3`, Three.js `^0.188.0`, R3F `^9.8.2`, Drei `^10.7.9`, Vitest `^5.1.2`, Playwright `^1.66.1`, Node `24.x`.
+> **Current State:** All public pages, procedural 3D visualiser, WhatsApp enquiry drawer, sitemap/robots, security headers, and `BACKEND_URL` service binding are **completed and merged into `main`** (`0882d15` → PR #6 `94ced35`). Admin UI (`/admin`) and live GLB model loading are next.
 
 ---
 
-## 1. Required Vercel Services Integration Fix (Action Needed in `frontend/`)
+## 1. Vercel Services Integration (Completed in `0882d15`)
 
-Right now, `frontend/next.config.ts` calls `getDataSource()` at **build time** (and throws if neither `NEXT_PUBLIC_API_BASE_URL` nor `NEXT_PUBLIC_USE_SAMPLE_DATA=true` is set), and `frontend/src/lib/api/client.ts` always prefixes `NEXT_PUBLIC_API_BASE_URL`.
+The root **`vercel.json`** routes `/api/(.*)` to the `backend` NestJS service and `/(.*)` to the `frontend` Next.js service on one shared domain:
 
-With the confirmed root **`vercel.json`** (Vercel Services):
-
-1. **Remove the `/api/v1/:path*` rewrite from `frontend/next.config.ts`.** Root `vercel.json` already routes `/api/(.*)` directly to the `backend` service on the same shared domain.
-2. **Server-side fetches (Server Components / Route Handlers):** Read **`process.env.BACKEND_URL`** injected automatically by the Vercel Service binding on `frontend` (ONLY at server runtime — never at build time, never in middleware, never in browser code, never manually overridden!).
-   ```ts
-   // Example server-side resolution (when sample mode is off):
-   const url = new URL('/api/v1/categories', process.env.BACKEND_URL);
-   ```
-3. **Browser-side fetches (Client Components):** Use **same-origin relative URLs** such as `fetch('/api/v1/enquiries', { method: 'POST', ... })` — zero cross-origin hosts or `NEXT_PUBLIC_API_BASE_URL` required in production.
-4. **Do NOT crash `next build`** when `BACKEND_URL` is absent during build — `BACKEND_URL` is injected at runtime by Vercel Services.
+1. **No `/api/v1/:path*` rewrite in `frontend/next.config.ts`** — already removed in `0882d15`.
+2. **Server-side fetches (`frontend/src/lib/api/index.ts`):** Guarded with `import 'server-only'` and read **`process.env.BACKEND_URL`** strictly at request time (`await connection()`). Never read `BACKEND_URL` at build time, in middleware, or in browser code, and never manually override it on Vercel.
+3. **Browser-side fetches (`frontend/src/components/enquiry/enquiry-dialog.tsx`):** Use **same-origin relative URLs** (`fetch('/api/v1/enquiries', { method: 'POST', ... })`).
+4. **Build safety:** `next build` works cleanly with `NEXT_PUBLIC_USE_SAMPLE_DATA=true` and without `BACKEND_URL` set.
 
 ## 2. Supabase Auth SSR Helpers (`@supabase/ssr`)
 
@@ -32,14 +26,24 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
 
 Never add `SUPABASE_SECRET_KEY`, `DATABASE_URL`, or a manual `BACKEND_URL` override to `frontend/`.
 
-## 3. Contract Status (`docs/API_REQUIREMENTS.md` → Resolved!)
+## 3. API Contract Status (Aligned in NestJS Backend)
 
-The NestJS backend now **matches `docs/API_REQUIREMENTS.md` 1:1** — every list response is wrapped in `{ data: [...] }` (and paginated lists include `meta`). See **[docs/api-contract.md](./api-contract.md)** for full details.
+The NestJS backend matches all 7 frontend endpoints consumed by `frontend/src/lib/api/index.ts` and `enquiry-dialog.tsx`:
+
+- `GET /api/v1/site-settings`
+- `GET /api/v1/categories`
+- `GET /api/v1/products` & `GET /api/v1/products/:slug`
+- `GET /api/v1/materials`
+- `GET /api/v1/projects` & `GET /api/v1/projects/:slug`
+- `GET /api/v1/testimonials`
+- `POST /api/v1/enquiries` (accepts `enquiryChannel: 'whatsapp' | 'manual'`)
+
+See **[docs/api-contract.md](./api-contract.md)** for full request/response details.
 
 ## 4. Brand & Integrity Guardrails
 
-- Keep `foundedYear: number | null` dynamic from `GET /api/v1/site-content` until the owners confirm `2000` vs `2018`.
+- Keep `business.foundedYear` (`1999` in `frontend/src/content/business.ts`) unchanged until the owners confirm `1999` vs `2000` vs `2018`.
 - Never call the manufacturing business a retail showroom.
 - Do not add an "Our Manufacturing Process" section.
 - No shopping cart, online checkout, or payment gateway.
-- Never fake 3D sofas using image recolouring — use real GLB/glTF + Three.js/R3F/Drei dynamically loaded on visualiser routes.
+- Never fake 3D sofas using image recolouring — use real GLB/glTF + Three.js/R3F/Drei dynamically loaded on visualiser routes (current visualiser uses procedural Three.js geometry until GLB models are supplied).
