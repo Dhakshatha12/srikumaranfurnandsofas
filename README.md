@@ -7,22 +7,22 @@
 | Field | Value |
 | :--- | :--- |
 | **Business** | Sri Kumaran Furn and Sofas |
-| **Tagline** | Crafting Comfort Since `1999` *(see discrepancy notice below)* |
-| **Established** | `1999` *(prior docs: 2018 · latest backend prompt: 2000)* |
+| **Tagline** | Crafting Comfort Since `1999` |
+| **Established** | `1999` |
 | **Business Type** | Sofa Manufacturing & Customisation Business (**not** a retail showroom) |
 | **Product Model** | Premium Digital Showcase, 3D Customisation Experience & WhatsApp Enquiry Platform |
 | **Root Structure** | `frontend/` (Elango) · `backend/` (Dhakshatha) · `database/` (Dhakshatha) · `docs/` (Shared) |
 | **Frontend Owner** | **Elango** — Complete Frontend Development & Visual Experience (`feature/elango-*`) |
 | **Backend Owner** | **Dhakshatha** — Complete Backend, Database, Infrastructure & Technical Operations (`feature/backend-*`) |
-| **Repository** | `https://github.com/Dhakshatha12/srikumaranfurnandsofas` |
+| **Repository** | `https://github.com/sivakumarelango10-art/srikumaranfurnandsofas` |
 | **Backend & DB State** | **`READY FOR CONTROLLED SUPABASE CONNECTION`** — **NOT** production-ready; live Supabase is **NOT** connected |
-| **Frontend State** | `frontend/` untouched (reserved for Elango) |
+| **Frontend State** | Implemented and audited; see [frontend audit report](./docs/audit-2026-12/README.md) |
 
 ---
 
 > **Confirmed Business Detail — Established Year: 1999**
 >
-> The business owner has confirmed **1999** as the official establishment year. Use **“Crafting Comfort Since 1999”** consistently in the website, metadata, documentation, and brand assets. The year is maintained as configurable site content where appropriate, but its approved value is 1999.
+> The business owner has confirmed **1999** as the official establishment year. Use **“Crafting Comfort Since 1999”** consistently in website copy, metadata, documentation, and brand assets.
 
 > **Live Supabase Gate:** The hosted Supabase project has **NOT** been connected, modified, or migrated. Do **not** run production SQL or deploy `DATA_SOURCE=supabase` until [docs/SUPABASE_CONNECTION_CHECKLIST.md](./docs/SUPABASE_CONNECTION_CHECKLIST.md) and [docs/PRODUCTION_MIGRATION_PLAN.md](./docs/PRODUCTION_MIGRATION_PLAN.md) gates pass.
 
