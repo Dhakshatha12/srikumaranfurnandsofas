@@ -103,7 +103,7 @@ test('contact details are the confirmed ones', async ({ page }) => {
   const main = page.getByRole('main');
   await expect(main.getByRole('link', { name: '+91 99940 93379' })).toHaveAttribute('href', 'tel:+919994093379');
   await expect(main.getByRole('link', { name: /WhatsApp/ })).toHaveAttribute('href', /^https:\/\/wa\.me\/919994093379\?text=/);
-  await expect(main.getByText('4 377, Pannimadai Road')).toBeVisible();
+  await expect(main.locator('address')).toHaveText('4 377, Pannimadai RdEshwaran Nagar West, Aruna NagarK VADA, Tamil Nadu 641017');
   await expect(main.getByText(/^(Open|Closed) now/)).toBeVisible();
 
   const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);

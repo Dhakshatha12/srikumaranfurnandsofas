@@ -8,7 +8,7 @@ import { getEnquiryLink } from '@/lib/enquiry';
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: 'Call or WhatsApp Sri Kumaran Furn and Sofas, or visit us on Pannimadai Road, Kurudampalayam. Address, directions and opening hours.',
+  description: 'Call or WhatsApp Sri Kumaran Furn and Sofas, or visit us on Pannimadai Rd, near Coimbatore. Address, directions and opening hours.',
   alternates: { canonical: '/contact' },
 };
 

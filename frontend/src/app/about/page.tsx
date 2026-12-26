@@ -11,7 +11,7 @@ import { getEnquiryLink } from '@/lib/enquiry';
 
 export const metadata: Metadata = {
   title: 'About us',
-  description: `Sri Kumaran Furn and Sofas is a family business in Kurudampalayam, near Coimbatore. We have made and remade sofas since ${business.foundedYear}.`,
+  description: `Sri Kumaran Furn and Sofas is a family business near Coimbatore. We have made and remade sofas since ${business.foundedYear}.`,
   alternates: { canonical: '/about' },
 };
 
@@ -29,7 +29,7 @@ export default async function AboutPage() {
       <section className="shell pt-14 pb-16 md:pt-20 md:pb-20">
         <h1 className="max-w-[13ch] type-page">Making sofas since {foundedYear}</h1>
         <p className="mt-8 max-w-[38rem] text-lead text-stone">
-          Sri Kumaran Furn and Sofas is a family business in Kurudampalayam, near Coimbatore. We make sofas from scratch for people who need a
+          Sri Kumaran Furn and Sofas is a family business near Coimbatore. We make sofas from scratch for people who need a
           particular size, shape or fabric, and we make old sofas good again.
         </p>
       </section>

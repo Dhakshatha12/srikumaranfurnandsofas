@@ -11,11 +11,13 @@ what the pages show. If a response type changes, both files need the same change
 | Request | Used for |
 | --- | --- |
 | `GET /site-settings` | Contact details, WhatsApp number, founding year |
-| `GET /categories` | Homepage sofa types, and category names on projects |
-| `GET /products?featured=true&pageSize=4` | Homepage sofas |
-| `GET /materials` | Homepage fabric band. Only fabrics with a `closeup` image appear |
-| `GET /projects?featured=true&pageSize=2` | Homepage and About projects. Projects without a photo are left out |
+| `GET /categories` | Which sofa kinds are shown, and category names on projects |
+| `GET /products?pageSize=48`, all pages | Sofas. Lists rely on `meta.totalPages` |
+| `GET /products/{slug}` | One sofa's page |
+| `GET /materials` | Fabrics |
+| `GET /projects?pageSize=48`, all pages | Creations. Projects without a photo are left out |
 | `GET /testimonials?featured=true` | Homepage quotes |
+| `POST /enquiries` | Sent by the browser when a visitor opens WhatsApp |
 
 Answers are reused for five minutes. If a refresh fails, visitors keep seeing the last good answer. An empty list is
 normal: the section is left out.

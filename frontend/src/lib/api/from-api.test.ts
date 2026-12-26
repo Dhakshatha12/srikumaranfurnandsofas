@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { business } from '@/content/business';
 import type { CustomerProjectDto, MaterialDto, MediaAssetDto, ProductDetailDto, ProductSummaryDto } from '@/types/api';
 import { toCreations, toMaterial, toModel, toModelDetail, toSiteContent } from './from-api';
@@ -95,8 +95,13 @@ describe('photos', () => {
     expect(url([photo({ optimizedPath: null })])).toMatch(/originals\/p1\/a\.jpg$/);
   });
 
-  it('names the missing setting when a photo exists but the storage address does not', () => {
-    expect(() => toModel({ ...product, primaryImage: photo() }, undefined)).toThrow(/NEXT_PUBLIC_SUPABASE_URL/);
+  it('goes without photos, and says why in the log, when the storage address is missing', () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect(toModel({ ...product, primaryImage: photo() }, undefined)).toMatchObject({ slug: 'sofa', coverImage: null });
+    expect(toCreations([project], [category], undefined)).toEqual([]);
+    expect(toMaterial({ ...material, images: [materialPhoto('closeup', null, 'i2')] }, undefined).texture).toBeNull();
+    expect(log).toHaveBeenCalledWith(expect.stringContaining('NEXT_PUBLIC_SUPABASE_URL'));
+    log.mockRestore();
   });
 
   it('needs no storage address when there is no photo', () => {

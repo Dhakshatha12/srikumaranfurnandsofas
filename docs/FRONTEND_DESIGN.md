@@ -40,7 +40,7 @@ A premium showcase website for a sofa manufacturer. Customers look at sofas, exp
 | # | Question | Until it is answered |
 | :---: | :--- | :--- |
 | F1 | **Which founding year is correct?** | Answered: 1999, as in the logo. |
-| F2 | Is +91 99940 93379 on WhatsApp? Are the address and hours right? | The site shows what the business's own Google listing shows. All of it is in `frontend/src/content/business.ts`, and settings saved in the backend replace it. |
+| F2 | Is +91 99940 93379 on WhatsApp? Are the hours right? | The family confirmed the address and phone number. The hours come from the business's own Google listing. All of it is in `frontend/src/content/business.ts`, and settings saved in the backend replace it. |
 | F3 | Can every shape, size range, arm, leg and fabric in the design tool really be made? | They are drawn as designs to start from, never as stock. Ranges are in `frontend/src/lib/sofa/options.ts`. |
 | F4 | Real photos of sofas, fabrics and finished projects | Pictures are 3D drawings, and the site says so. Our Creations links to the Google page. |
 | F5 | Photos and measurements of real models, to compare with the 3D drawing | The 3D sofa follows common upholstery sizes |

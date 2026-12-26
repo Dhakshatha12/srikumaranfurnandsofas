@@ -23,17 +23,21 @@ import { business } from '@/content/business';
 /** Address of the Supabase project, which serves the photos. */
 type Storage = string | undefined;
 
-function photoUrl(bucket: StorageBucketName, path: string, storage: Storage): string {
-  if (!storage) throw new Error('NEXT_PUBLIC_SUPABASE_URL is not set, so stored photos cannot be shown.');
+function photoUrl(bucket: StorageBucketName, path: string, storage: string): string {
   const escaped = path.split('/').map(encodeURIComponent).join('/');
   return `${storage.replace(/\/+$/, '')}/storage/v1/object/public/${bucket}/${escaped}`;
 }
 
-const toPhoto = (image: MediaAssetDto, storage: Storage): MediaAsset => ({
-  id: image.id,
-  url: photoUrl(image.storageBucket, image.optimizedPath ?? image.storagePath, storage),
-  altText: image.altText,
-});
+/** Without the storage address there is no photo to show. A page is better without its photos than not there at all. */
+function toPhoto(image: MediaAssetDto, storage: Storage): MediaAsset | null {
+  if (!storage) {
+    console.error('NEXT_PUBLIC_SUPABASE_URL was not set when the site was built, so stored photos cannot be shown.');
+    return null;
+  }
+  return { id: image.id, url: photoUrl(image.storageBucket, image.optimizedPath ?? image.storagePath, storage), altText: image.altText };
+}
+
+const toPhotos = (images: MediaAssetDto[], storage: Storage) => primaryFirst(images).flatMap((image) => toPhoto(image, storage) ?? []);
 
 const primaryFirst = (images: MediaAssetDto[]) =>
   [...images].sort((a, b) => Number(b.isPrimary) - Number(a.isPrimary) || a.sortOrder - b.sortOrder);
@@ -62,7 +66,7 @@ function toDetail([key, value]: [string, unknown]): { label: string; value: stri
 export const toModelDetail = (product: ProductDetailDto, storage: Storage): SofaModel => ({
   ...toModel(product, storage),
   description: product.description ?? product.shortDescription,
-  photos: primaryFirst(product.images).map((image) => toPhoto(image, storage)),
+  photos: toPhotos(product.images, storage),
   details: [...Object.entries(product.dimensions ?? {}), ...Object.entries(product.specifications ?? {})].flatMap(toDetail),
   fabrics: product.compatibleMaterials
     .filter(({ isAvailable }) => isAvailable)
@@ -92,18 +96,19 @@ export const toCreations = (
   storage: Storage,
 ): CustomerProject[] =>
   projects.flatMap((project) => {
-    const [first, ...others] = primaryFirst(project.images);
-    if (!first) return [];
+    const photos = toPhotos(project.images, storage);
+    const [coverImage] = photos;
+    if (!coverImage) return [];
     return {
       id: project.id,
       slug: project.slug,
       title: project.title,
       description: project.description,
-      photos: [first, ...others].map((image) => toPhoto(image, storage)),
+      photos,
       categoryName: categories.find(({ id }) => id === project.categoryId)?.name ?? null,
       materialName: project.materialLabel,
       colourName: project.colorLabel,
-      coverImage: toPhoto(first, storage),
+      coverImage,
     };
   });
 
