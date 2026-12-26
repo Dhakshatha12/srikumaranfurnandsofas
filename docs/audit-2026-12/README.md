@@ -184,7 +184,6 @@ Tablet and special states, after only. No tablet pictures were taken before the 
 | Admin dashboard screens | Missing. Decision D5 is open |
 | Privacy and terms pages | Missing. The text must come from the business |
 | Real photographs, and which shapes and fabrics are really made | BLOCKED: needs the business (F2 to F5 in `FRONTEND_DESIGN.md`) |
-| Founding year | The audit request says both 1999 and 2000. The site says 1999 |
 | Physical iPhone and Android phone, screen reader | NOT FIXED: not available here |
 | Console note about `THREE.Clock` | NOT FIXED: comes from React Three Fiber and is harmless |
 
