@@ -1,25 +1,43 @@
 {
   "name": "sri-kumaran-furn-sofas-backend",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "type": "module",
-  "description": "TypeScript backend foundation for Sri Kumaran Furn and Sofas (Supabase packages installed; DATA_SOURCE=stub until connected).",
+  "description": "NestJS backend API for Sri Kumaran Furn and Sofas (Vercel Services compatible; DATA_SOURCE=stub until Supabase is migrated & connected).",
   "engines": {
-    "node": ">=22.18.0"
+    "node": "24.x"
   },
   "scripts": {
-    "start": "node src/server.ts",
-    "dev": "node --watch src/server.ts",
-    "test": "node --test tests/backend.test.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file=.env dist/main.js",
+    "start:prod": "node dist/main.js",
+    "typecheck": "tsc --noEmit",
+    "test": "jest --config jest.config.cjs",
     "validate:sql": "node scripts/validate-sql.mjs",
-    "check": "node scripts/validate-sql.mjs && node --test tests/backend.test.ts"
+    "check": "npm run validate:sql && npm run typecheck && npm run build && npm test"
   },
   "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "@nestjs/swagger": "^11.0.0",
+    "@nestjs/throttler": "^6.0.0",
     "@supabase/server": "^1.10.0",
-    "@supabase/ssr": "^0.12.7",
-    "@supabase/supabase-js": "^2.121.0"
+    "@supabase/supabase-js": "^2.121.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.1",
+    "helmet": "^8.1.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
   },
   "devDependencies": {
-    "prisma": "^8.0.1"
+    "@nestjs/testing": "^11.0.0",
+    "@types/express": "^5.0.0",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.0.0",
+    "@types/supertest": "^6.0.2",
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0",
+    "ts-jest": "^29.2.5",
+    "typescript": "^5.8.0"
   }
 }

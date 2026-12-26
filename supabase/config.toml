@@ -1,0 +1,29 @@
+# Local Supabase CLI Configuration — Sri Kumaran Furn and Sofas
+# Status: Prepared for local testing & controlled remote linking (NOT linked yet).
+
+project_id = "sri-kumaran-furn-sofas"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage"]
+extra_search_path = ["public"]
+max_rows = 100
+
+[db]
+port = 54322
+major_version = 17
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/**"]
+enable_signup = false
+
+[storage]
+enabled = true
+file_size_limit = "50MiB"
