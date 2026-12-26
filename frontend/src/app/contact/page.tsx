@@ -3,8 +3,6 @@ import { EnquiryButton } from '@/components/ui/button-link';
 import { getSiteContent } from '@/lib/api';
 import { getEnquiryLink } from '@/lib/enquiry';
 
-export const revalidate = 300;
-
 export const metadata: Metadata = {
   title: 'Contact',
   description: 'Contact Sri Kumaran Furn and Sofas about a ready-made or custom sofa.',

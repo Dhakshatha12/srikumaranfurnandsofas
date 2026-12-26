@@ -1,6 +1,6 @@
 import type { ApiErrorCode, ApiErrorResponse } from '@/types/api';
 
-/** How long a page may be reused before its content is fetched again. */
+/** How long content may be reused. If a refresh fails, Next.js keeps serving the last good answer. */
 const REVALIDATE_SECONDS = 300;
 
 export class ApiError extends Error {

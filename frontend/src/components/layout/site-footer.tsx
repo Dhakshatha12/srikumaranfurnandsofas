@@ -1,10 +1,10 @@
 import Link from 'next/link';
-import { getSiteContent } from '@/lib/api';
+import { getSiteContentOrEmpty } from '@/lib/api';
 import { navigation } from '@/lib/navigation';
 import { Logo } from './logo';
 
 export async function SiteFooter() {
-  const { contact } = await getSiteContent();
+  const { contact } = await getSiteContentOrEmpty();
 
   return (
     <footer className="bg-teal-deep text-ivory">

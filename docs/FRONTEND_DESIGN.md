@@ -268,27 +268,17 @@ All requests go through one typed client. Pages never call Supabase tables direc
 
 - It lives in `frontend/src/mocks/`, matches the API types and is switched on by a setting.
 - Whenever it is on, every page shows a "Sample content" ribbon and search engines are told not to index the site.
-- A production build with no API address and sample data off must fail, not quietly show samples.
+- With sample data off and no backend address, pages show an error, never samples. This cannot be checked during the build, because Vercel only provides the address when the site runs.
 
 ### 7.3 Gaps in the current API contract
 
-The contract names these response types but does not define their fields:
-
-`SofaModelSummary` · `SofaModelDetail` · `CustomerProject` · `CustomerProjectDetail` · `Testimonial` · `SiteContentPublic` · `VisualiserModelSummary`
-
-Elango drafts them in `docs/API_REQUIREMENTS.md`. That file lists only what is missing and links to the existing contract for everything else, so there are never two versions of the same rule.
+`docs/API_REQUIREMENTS.md` lists only what is missing and links to the existing contract for everything else, so there are never two versions of the same rule.
 
 ### 7.4 Environment variables
 
-`frontend/.env.example` starts with the three agreed values:
+`frontend/.env.example` lists them. `BACKEND_URL` is read only on the server, while the site runs. On Vercel the service binding provides it, so nobody sets it there. Browser requests use `/api/v1/...` on the same domain.
 
-```env
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
-NEXT_PUBLIC_API_BASE_URL=
-```
-
-**Proposed additions:** `NEXT_PUBLIC_SITE_URL` for correct sharing and search links, and `NEXT_PUBLIC_USE_SAMPLE_DATA` for section 7.2. The frontend never holds a secret key.
+**Proposed addition:** `NEXT_PUBLIC_SITE_URL` for correct sharing and search links. The frontend never holds a secret key.
 
 ---
 

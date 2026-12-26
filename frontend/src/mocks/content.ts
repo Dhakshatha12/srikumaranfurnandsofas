@@ -3,8 +3,8 @@
 
 import type {
   CustomerProject,
-  MaterialColourVariant,
-  MaterialWithVariants,
+  Material,
+  MaterialColour,
   MediaAsset,
   SiteContentPublic,
   SofaCategory,
@@ -12,27 +12,22 @@ import type {
   Testimonial,
 } from '@/types/domain';
 
-const image = (file: string, altText: string, width: number, height: number): MediaAsset => ({
+const image = (file: string, altText: string): MediaAsset => ({
   id: `sample-${file}`,
   url: `/sample/${file}.webp`,
   altText,
-  width,
-  height,
-  displayOrder: 1,
 });
 
-const sofaImage = (file: string, altText: string) => image(file, altText, 1500, 1125);
-
-const lShaped = image('sofa-l-shaped', 'L-shaped sofa in sage green fabric with two cream cushions', 1250, 1500);
-const threeSeater = sofaImage('sofa-three-seater', 'Three-seater sofa in deep teal velvet with two gold cushions');
-const twoSeater = sofaImage('sofa-two-seater', 'Two-seater sofa in sand-coloured fabric with a brown cushion');
-const uShaped = sofaImage('sofa-u-shaped', 'U-shaped sofa in brown fabric with two cream cushions');
+const lShaped = image('sofa-l-shaped', 'L-shaped sofa in sage green fabric with two cream cushions');
+const threeSeater = image('sofa-three-seater', 'Three-seater sofa in deep teal velvet with two gold cushions');
+const twoSeater = image('sofa-two-seater', 'Two-seater sofa in sand-coloured fabric with a brown cushion');
+const uShaped = image('sofa-u-shaped', 'U-shaped sofa in brown fabric with two cream cushions');
 
 export const siteContent: SiteContentPublic = {
   foundedYear: null,
   heroImage: {
-    wide: image('hero-wide', 'Gold velvet three-seater sofa against a deep teal wall', 2400, 1200),
-    tall: image('hero-tall', 'Gold velvet three-seater sofa against a deep teal wall', 1080, 1920),
+    wide: image('hero-wide', 'Gold velvet three-seater sofa against a deep teal wall'),
+    tall: image('hero-tall', 'Gold velvet three-seater sofa against a deep teal wall'),
   },
   whatsappNumber: null,
   contact: { phone: null, email: null, addressLines: [], openingHours: null },
@@ -72,13 +67,8 @@ const model = (number: string, categorySlug: string, altText: string): SofaModel
     slug: `sample-sofa-${number}`,
     name: `Sample sofa ${number}`,
     referenceCode: `SAMPLE-${number}`,
-    categorySlug,
     categoryName,
-    shortDescription: '',
-    coverImage: image(`model-${number}`, altText, 1200, 1200),
-    isCustomisable: true,
-    availabilityStatus: 'available',
-    has3dAsset: false,
+    coverImage: image(`model-${number}`, altText),
   };
 };
 
@@ -89,39 +79,28 @@ export const featuredModels: SofaModelSummary[] = [
   model('04', 'two-seater', 'Two-seater sofa in moss green linen with a cream cushion'),
 ];
 
-const colour = (name: string, swatchHex: string): MaterialColourVariant => ({
+const colour = (name: string, swatchHex: string): MaterialColour => ({
   id: `sample-colour-${name}`,
-  slug: name.toLowerCase(),
   name,
   swatchHex,
-  sampleImageUrl: null,
-  sampleImageAlt: null,
-  pbrAlbedoUrl: null,
-  availabilityStatus: 'available',
 });
 
 const material = (
   slug: string,
   name: string,
   description: string,
-  textureImageAlt: string,
-  variants: MaterialColourVariant[],
-): MaterialWithVariants => ({
+  textureAlt: string,
+  variants: MaterialColour[],
+): Material => ({
   id: `sample-material-${slug}`,
   slug,
   name,
   description,
-  careNotes: null,
-  textureImageUrl: `/sample/fabric-${slug}.webp`,
-  textureImageAlt,
-  closeupImageUrl: null,
-  closeupImageAlt: null,
-  pbrMaps: null,
-  availabilityStatus: 'available',
+  texture: image(`fabric-${slug}`, textureAlt),
   variants,
 });
 
-export const materials: MaterialWithVariants[] = [
+export const materials: Material[] = [
   material('velvet', 'Velvet', 'Soft pile that changes tone as you brush it.', 'Folds of teal velvet', [
     colour('Teal', '#0F4A50'),
     colour('Gold', '#C0862F'),
@@ -143,25 +122,19 @@ export const materials: MaterialWithVariants[] = [
 export const creations: CustomerProject[] = [
   {
     id: 'sample-project-1',
-    slug: 'sample-project-1',
     title: 'Sample project 1',
-    description: 'A finished customer sofa will be shown here.',
     categoryName: 'L-shaped',
-    modelName: null,
     materialName: 'Velvet',
     colourName: 'Rust',
-    coverImage: image('room-one', 'L-shaped sofa in rust velvet on a pale rug', 1600, 1200),
+    coverImage: image('room-one', 'L-shaped sofa in rust velvet on a pale rug'),
   },
   {
     id: 'sample-project-2',
-    slug: 'sample-project-2',
     title: 'Sample project 2',
-    description: 'A finished customer sofa will be shown here.',
     categoryName: 'Two-seater',
-    modelName: null,
     materialName: 'Linen',
     colourName: 'Sand',
-    coverImage: image('room-two', 'Two-seater sofa in sand linen against a sage wall', 1600, 1200),
+    coverImage: image('room-two', 'Two-seater sofa in sand linen against a sage wall'),
   },
 ];
 

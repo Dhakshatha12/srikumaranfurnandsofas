@@ -4,10 +4,13 @@ import Image from 'next/image';
 import * as m from 'motion/react-m';
 import { useState } from 'react';
 import { TextLink } from '@/components/ui/text-link';
-import type { MaterialWithVariants } from '@/types/domain';
+import type { Material, MediaAsset } from '@/types/domain';
+
+/** The band is made of the photograph, so a fabric needs one to appear here. */
+export type PicturedMaterial = Material & { texture: MediaAsset };
 
 interface FabricBandProps {
-  materials: MaterialWithVariants[];
+  materials: PicturedMaterial[];
   sampleTag: React.ReactNode;
 }
 
@@ -29,7 +32,7 @@ export function FabricBand({ materials, sampleTag }: FabricBandProps) {
       <div className="relative h-[24rem] overflow-hidden md:absolute md:inset-0 md:-z-10 md:h-auto">
         {materials
           .filter(({ slug }) => requested.has(slug))
-          .map(({ slug, textureImageUrl, textureImageAlt }) => (
+          .map(({ slug, texture }) => (
             <m.div
               key={slug}
               className="absolute inset-0"
@@ -39,8 +42,8 @@ export function FabricBand({ materials, sampleTag }: FabricBandProps) {
               transition={{ duration: 0.7, ease: 'easeOut' }}
             >
               <Image
-                src={textureImageUrl}
-                alt={textureImageAlt}
+                src={texture.url}
+                alt={texture.altText}
                 fill
                 sizes="100vw"
                 className="object-cover"
@@ -85,7 +88,7 @@ export function FabricBand({ materials, sampleTag }: FabricBandProps) {
           ))}
         </fieldset>
         <div aria-live="polite" className="mt-8 min-h-32 text-stone">
-          <p>{material.description}</p>
+          {material.description && <p>{material.description}</p>}
           <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
             {material.variants.map((variant) => (
               <li key={variant.id} className="flex items-center gap-2">
