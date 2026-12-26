@@ -1,16 +1,16 @@
 /**
  * Facts about the business. Settings saved in the backend replace the contact details here.
  *
- * Sources: the year came from the family. Everything else is from the business's own Google listing, read on
- * 26 December 2026. Google shows the number as a phone number: the family still has to confirm it is on WhatsApp.
+ * Sources: the year, address and phone number came from the family. Everything else is from the business's own Google listing, read on
+ * 26 December 2026. The family still has to confirm that the number is on WhatsApp.
  */
 export const business = {
   name: 'Sri Kumaran Furn and Sofas',
   foundedYear: 1999,
   phone: '+91 99940 93379',
   whatsappNumber: '919994093379',
-  addressLines: ['4 377, Pannimadai Road', 'Eshwaran Nagar West, Aruna Nagar', 'K Vada, Kurudampalayam', 'Tamil Nadu 641017'],
-  address: { street: '4 377, Pannimadai Road, Eshwaran Nagar West, Aruna Nagar, K Vada', town: 'Kurudampalayam', state: 'Tamil Nadu', postcode: '641017' },
+  addressLines: ['4 377, Pannimadai Rd', 'Eshwaran Nagar West, Aruna Nagar', 'K VADA, Tamil Nadu 641017'],
+  address: { street: '4 377, Pannimadai Rd, Eshwaran Nagar West, Aruna Nagar', town: 'K VADA', state: 'Tamil Nadu', postcode: '641017' },
   position: { latitude: 11.084769, longitude: 76.934324 },
   googleListing: 'https://www.google.com/maps?cid=9448775185954346713',
   directions: 'https://www.google.com/maps/dir/?api=1&destination=11.084769%2C76.934324',

@@ -15,7 +15,7 @@ const jost = Jost({ subsets: ['latin'], variable: '--font-jost', display: 'swap'
 export const metadata: Metadata = {
   metadataBase: siteUrl(),
   title: { default: `${business.name}, sofa makers near Coimbatore`, template: `%s | ${business.name}` },
-  description: `A family business making sofas to your size, shape and fabric since ${business.foundedYear}, in Kurudampalayam near Coimbatore.`,
+  description: `A family business making sofas to your size, shape and fabric since ${business.foundedYear}, near Coimbatore.`,
   openGraph: { siteName: business.name, locale: 'en_IN', type: 'website' },
   // A preview without the backend is not the real site, so search engines should pass it by.
   robots: isBackendOff() ? { index: false, follow: false } : undefined,
