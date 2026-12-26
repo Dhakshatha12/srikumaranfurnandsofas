@@ -1,43 +1,50 @@
 # Sri Kumaran Furn and Sofas
 
-> **Crafting Comfort Since 2018**
+> **Crafting Comfort Since [CONFIRM YEAR: 2000 OR 2018]**
 
 **Restructured Project Plan & Single Source of Truth — Documentation Hub**
 
 | Field | Value |
 | :--- | :--- |
 | **Business** | Sri Kumaran Furn and Sofas |
-| **Tagline** | Crafting Comfort Since 2018 |
-| **Established** | 2018 |
+| **Tagline** | Crafting Comfort Since `[CONFIRM: 2000 OR 2018]` *(see discrepancy notice below)* |
+| **Established** | `[CONFIRM: 2000 OR 2018]` *(prior docs: 2018 · latest backend prompt: 2000)* |
 | **Business Type** | Sofa Manufacturing & Customisation Business (**not** a retail showroom) |
 | **Product Model** | Premium Digital Showcase, 3D Customisation Experience & WhatsApp Enquiry Platform |
+| **Root Structure** | `frontend/` (Elango) · `backend/` (Dhakshatha) · `database/` (Dhakshatha) · `docs/` (Shared) |
 | **Frontend Owner** | **Elango** — Complete Frontend Development & Visual Experience (`feature/elango-*`) |
 | **Backend Owner** | **Dhakshatha** — Complete Backend, Database, Infrastructure & Technical Operations (`feature/backend-*`) |
 | **Repository** | `https://github.com/Dhakshatha12/srikumaranfurnandsofas` |
-| **Repository Status** | Documentation-only stage — **no application code, dependencies, or Supabase setup exist yet** |
-| **Roadmap Status** | Phase 0: `IN PROGRESS` (pending joint sign-off) · Phases 1–12: `NOT STARTED` |
+| **Backend & DB State** | **`READY FOR CONTROLLED SUPABASE CONNECTION`** — **NOT** production-ready; live Supabase is **NOT** connected |
+| **Frontend State** | `frontend/` untouched (reserved for Elango) |
 
 ---
 
-> **Documentation Gate — Do Not Start Unapproved Implementation**
+> **Important Discrepancy Notice — Established Year (`2000` vs `2018`)**
 >
-> This repository currently contains **only project documentation** (baseline commit `2a5dc90` plus this restructured documentation suite). Do **not** scaffold application code, install dependencies, or configure production Supabase resources until both **Elango** and **Dhakshatha** have reviewed the documentation suite, resolved the Phase 1 decisions in [Section 9](#9-outstanding-decisions--questions), and signed off in [Section 10](#10-document-approval--sign-off).
+> Earlier project documents (`2a5dc90`, `8b56f77`) recorded **Established: 2018** (*"Crafting Comfort Since 2018"*), while the backend preparation brief specifies **Established: 2000** (*"Crafting Comfort Since 2000"*). Neither year is hardcoded in `database/` or `backend/` — both are stored as configurable `site_settings` keys (`business.established_year`, `business.tagline`) pending confirmation from the Sri Kumaran Furn and Sofas owners.
+
+> **Live Supabase Gate:** The hosted Supabase project has **NOT** been connected, modified, or migrated. Do **not** run production SQL or deploy `DATA_SOURCE=supabase` until [docs/SUPABASE_CONNECTION_CHECKLIST.md](./docs/SUPABASE_CONNECTION_CHECKLIST.md) and [docs/PRODUCTION_MIGRATION_PLAN.md](./docs/PRODUCTION_MIGRATION_PLAN.md) gates pass.
 
 ---
 
-## Documentation Suite
+## Documentation & Foundation Index
 
-This project is organised into seven focused, non-duplicative documents:
-
-| Document | Purpose | Primary Audience |
+| Path | Purpose | Primary Audience |
 | :--- | :--- | :--- |
-| **[README.md](./README.md)** *(this file)* | Executive overview, business guardrails, website modules, audit summary, doc index, open decisions & sign-off | Both developers & business owners |
-| **[docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)** | System architecture, tech stack, rendering/caching strategy, 3D visualiser & media architecture, environments, CI/CD & performance design | Both developers |
-| **[docs/TEAM_RESPONSIBILITIES.md](./docs/TEAM_RESPONSIBILITIES.md)** | Mandatory Elango (Frontend) vs Dhakshatha (Backend/Infra) ownership, directory ownership matrix, cross-team handoffs & escalation | Both developers |
-| **[docs/API_AND_DATABASE_CONTRACTS.md](./docs/API_AND_DATABASE_CONTRACTS.md)** | PostgreSQL ER diagram, table planning, Storage buckets, Auth/RBAC/RLS intent, API endpoints, TypeScript payloads & WhatsApp contract | Both developers |
-| **[docs/ROADMAP.md](./docs/ROADMAP.md)** | Staged Phase 0–12 plan with task IDs, dependencies, parallel frontend/backend tracks, deliverables & completion criteria | Both developers & owners |
-| **[docs/GIT_COLLABORATION.md](./docs/GIT_COLLABORATION.md)** | Branching (`main`, `develop`, `feature/elango-*`, `feature/backend-*`), commits, PR rules, contract-change workflow & `.env.example` | Both developers |
-| **[docs/TESTING_AND_SECURITY.md](./docs/TESTING_AND_SECURITY.md)** | Complete 13-point security checklist, RLS/DB testing, Vitest/Playwright strategy, 3D/a11y/mobile QA & pre-launch evidence gate | Both developers |
+| **[README.md](./README.md)** *(this file)* | Executive overview, ownership split, discrepancy notice, modules, open decisions & sign-off | Both developers & business owners |
+| **[backend/README.md](./backend/README.md)** | Zero-dependency TypeScript backend foundation, `.env.example`, commands & offline test suite | Dhakshatha + Elango (API integration) |
+| **[database/README.md](./database/README.md)** | Migration order, isolated local testing, first-admin provisioning & recovery | Dhakshatha |
+| **[database/SCHEMA.md](./database/SCHEMA.md)** | Complete ER diagram & field-by-field design for all **14 PostgreSQL tables** | Both developers |
+| **[database/STORAGE_POLICY_PLAN.md](./database/STORAGE_POLICY_PLAN.md)** | All **5 Supabase Storage buckets**, paths, MIME/size rules, public-bucket caveat & delivery | Dhakshatha + Elango |
+| **[docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)** | System architecture, stack choices, 3D visualiser & media architecture, environments & CI/CD | Both developers |
+| **[docs/TEAM_RESPONSIBILITIES.md](./docs/TEAM_RESPONSIBILITIES.md)** | Mandatory Elango (Frontend) vs Dhakshatha (Backend/Infra) ownership & handoffs | Both developers |
+| **[docs/API_AND_DATABASE_CONTRACTS.md](./docs/API_AND_DATABASE_CONTRACTS.md)** | API contract summary aligned to `backend/src/types/` and `database/migrations/` | Both developers |
+| **[docs/SUPABASE_CONNECTION_CHECKLIST.md](./docs/SUPABASE_CONNECTION_CHECKLIST.md)** | Controlled step-by-step gates before connecting to a hosted Supabase project | Dhakshatha + Owners |
+| **[docs/PRODUCTION_MIGRATION_PLAN.md](./docs/PRODUCTION_MIGRATION_PLAN.md)** | Pre-flight backup, migration execution order, verification queries & rollback plan | Dhakshatha |
+| **[docs/ROADMAP.md](./docs/ROADMAP.md)** | Staged Phase 0–12 plan with parallel tracks & completion criteria | Both developers & owners |
+| **[docs/GIT_COLLABORATION.md](./docs/GIT_COLLABORATION.md)** | Branching (`main`, `develop`, `feature/elango-*`, `feature/backend-*`), PRs & secret hygiene | Both developers |
+| **[docs/TESTING_AND_SECURITY.md](./docs/TESTING_AND_SECURITY.md)** | 13-point security checklist, RLS/DB testing, Vitest/Playwright strategy & release evidence gate | Both developers |
 
 ---
 
@@ -211,13 +218,13 @@ Resolve the **Phase 1 technical decisions** before starting implementation. Owne
 | **D5** | Admin Dashboard UI Scope | Confirm Elango designs & builds the full `/admin` frontend UI consuming backend APIs (recommended per ownership rule), or agree any interim internal tooling exception? | Both |
 | **D6** | 3D Asset & Compression Pipeline | Draco vs Meshopt geometry compression, KTX2 vs WebP PBR maps, polygon/MB budgets per model, and who executes Blender modelling/optimisation? | Both + Owners |
 | **D7** | 3D Config Sharing | Shareable visualiser state via URL query parameters only (stateless) or short saved-config rows in PostgreSQL? | Both |
-| **D8** | WhatsApp Number Source | Environment variable only, admin-managed `site_content` setting only, or DB setting with env fallback? | Both + Owners |
+| **D8** | WhatsApp Number Source | Environment variable only, admin-managed `site_settings` entry (`contact.whatsapp_number`), or DB setting with env fallback? | Both + Owners |
 | **D9** | Language & Locale | English only at launch, or schema readiness for multi-language (e.g., Tamil + English)? Canonical URL spelling (`/visualiser` vs `/visualizer`)? | Both + Owners |
 | **D10** | Caching & Draft Preview | Next.js ISR/revalidation tags (`revalidateTag`) vs SSR dynamic reads; how admins preview unpublished drafts? | Both |
 | **D11** | Monitoring, Logging & Rate Limiting | Error tracking (e.g., Sentry), structured server logging, and rate-limiting provider (e.g., Upstash/edge middleware) for public APIs/auth? | Dhakshatha |
 | **D12** | UI Primitives & Icons | Custom bespoke primitives vs headless Radix/React Aria + icon set? | Elango |
 | **D13** | Test Coverage & Browsers | Unit coverage expectations, Playwright browser/device matrix, Lighthouse CI gates? | Both |
-| **D14** | Enquiry Logging & Privacy | Should submitted WhatsApp enquiry intents be logged in PostgreSQL (`whatsapp_enquiries`) for business analytics/follow-up, or stay purely client-side click-to-chat? *(If logged, requires Privacy Policy disclosure & rate limiting.)* | Both + Owners |
+| **D14** | Enquiry Logging & Privacy | Backend `enquiries` table is prepared for controlled server-side submissions; confirm whether live WhatsApp click-to-chat intents should persist in `enquiries` (requires Privacy Policy disclosure & rate limiting) or stay stateless URL generation only. | Both + Owners |
 
 ### Business & Owner Inputs Required (`B1`–`B9`)
 
