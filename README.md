@@ -33,7 +33,7 @@
 
 ## Run It Locally
 
-You need Node.js 22.18 or newer.
+You need Node.js 24.
 
 **Website on its own** (built-in content, no backend needed):
 
@@ -92,6 +92,7 @@ Never set `BACKEND_URL` on Vercel, where the service binding provides it. Never 
 | **[docs/audit-2026-12/README.md](./docs/audit-2026-12/README.md)** | December 2026 frontend audit: findings, fixes, test results and what is still open | Both developers & owners |
 | **[docs/API_REQUIREMENTS.md](./docs/API_REQUIREMENTS.md)** | What the website still needs from the API | Dhakshatha |
 | **[docs/VERCEL_HANDOVER.md](./docs/VERCEL_HANDOVER.md)** | Proposed Vercel setup, waiting for review; not added or deployed | Dhakshatha |
+| **[docs/VERCEL_READINESS.md](./docs/VERCEL_READINESS.md)** | Is the website ready for Vercel: what was checked, fixed and still blocks a preview | Both developers |
 | **[docs/ROADMAP.md](./docs/ROADMAP.md)** | Staged Phase 0–12 plan with parallel tracks & completion criteria | Both developers & owners |
 | **[docs/GIT_COLLABORATION.md](./docs/GIT_COLLABORATION.md)** | Branching (`main`, `develop`, `feature/elango-*`, `feature/backend-*`), PRs & secret hygiene | Both developers |
 | **[docs/TESTING_AND_SECURITY.md](./docs/TESTING_AND_SECURITY.md)** | 13-point security checklist, RLS/DB testing, Vitest/Playwright strategy & release evidence gate | Both developers |
@@ -105,8 +106,8 @@ Never set `BACKEND_URL` on Vercel, where the service binding provides it. Never 
 | **Website** (`frontend/`) | Home, sofas, sofa shapes, sofa details, 3D design tool, fabrics, our creations, about, contact and the WhatsApp enquiry | Admin screens; privacy and terms pages; photo zoom; filters on our creations |
 | **Backend** (`backend/`) | Public reading endpoints, enquiries and the first admin endpoints, running on example data | Remaining admin endpoints; the backend findings in the [audit report](./docs/audit-2026-12/README.md) |
 | **Database** (`database/`) | Schema, access rules and storage plan, checked offline | Connecting and testing a real Supabase project |
-| **Content** | Business name and founding year confirmed | Real sofa and project photos; the owners' confirmation of shapes, fabrics and contact details |
-| **Deployment** | Vercel setup proposed | Review, then a first preview deployment |
+| **Content** | Business name, founding year, address and phone number confirmed | Real sofa and project photos; the owners' confirmation of shapes, fabrics, opening hours and the WhatsApp number |
+| **Deployment** | Vercel setup proposed; both services package together. [Conditionally ready](./docs/VERCEL_READINESS.md) | Review, approval, then a first deployment |
 
 Sofa pictures on the website are drawn from the same 3D model as the design tool. They are not photos of finished work, and the site says so.
 
@@ -197,7 +198,7 @@ The status is for the website. `BUILT` means it works on the website today, with
 | 10 | **Our Creations** | Real completed customer projects with filtering, multi-photo zoom & optional verified dates | Elango | Dhakshatha (project APIs, Storage) | `PARTLY BUILT` · filters and photo zoom missing; needs real projects |
 | 11 | **Customer Testimonials** | Genuine, owner-verified & consented customer reviews only (hidden if empty) | Elango | Dhakshatha (testimonials API, publish gate) | `BUILT` · hidden until there are reviews |
 | 12 | **WhatsApp Enquiry System** | Pre-filled, encoded click-to-chat enquiry reviewed and manually sent by customer | Elango | Dhakshatha (payload/URL contract, config, validation) | `BUILT` · number to be confirmed |
-| 13 | **Contact Information** | Configurable owner-supplied details only (manufacturing business wording) | Elango | Dhakshatha (public config API) | `BUILT` · details to be confirmed |
+| 13 | **Contact Information** | Configurable owner-supplied details only (manufacturing business wording) | Elango | Dhakshatha (public config API) | `BUILT` · opening hours to be confirmed |
 | 14 | **Secure Admin Dashboard** | Protected management UI backed by server-side Auth, RBAC & PostgreSQL RLS | Elango | Dhakshatha (Auth, RBAC, RLS, CRUD APIs) | `NOT STARTED` (screens) |
 | 15 | **Content & Product Management** | Manage categories, models, specs, images, fabrics, colours, 3D models, projects, featured collections, testimonials & copy | Elango | Dhakshatha (Storage, validation, auditability) | `NOT STARTED` (screens) |
 

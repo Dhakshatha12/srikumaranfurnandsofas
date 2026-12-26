@@ -1,3 +1,4 @@
+import 'server-only'; // The backend address must never reach a browser.
 import { notFound, unstable_rethrow } from 'next/navigation';
 import { connection } from 'next/server';
 import { cache } from 'react';

@@ -47,6 +47,9 @@ Set these in the Vercel project settings, never in the repository. **Do not set 
 
 ## Please settle before the first deployment
 
+Vercel treats the **first deployment of a new project as production**, even without `--prod`. Please get approval before
+creating the project. The full check is in [VERCEL_READINESS.md](VERCEL_READINESS.md).
+
 1. **Supabase.** With `NODE_ENV=production` and `DATA_SOURCE=stub`, the backend refuses to start. Until Supabase is
    connected, a preview can only show the frontend's own content (`NEXT_PUBLIC_USE_SAMPLE_DATA=true`): no products,
    photographs of finished sofas or testimonials.
@@ -63,8 +66,9 @@ Set these in the Vercel project settings, never in the repository. **Do not set 
 | --- | --- |
 | File against Vercel's published schema | Passed. The same check rejects a deliberately broken copy |
 | Backend packaged alone with `vercel build` (CLI 63.1.2) | Passed |
-| Both services packaged together | Not proven. The frontend compiled, then packaging stopped because Windows refused to create a file link |
+| Both services packaged together with `vercel build` | Passed on Linux. On Windows it stops, because Windows refuses to create a file link |
 | Frontend using the backend's test data, without Vercel | Passed at desktop and phone sizes |
+| Both services behind the same rewrites, without Vercel | Passed on the backend's test data |
 | `vercel dev` | Does not work: it cannot start a plain Node server |
 | A real deployment | Not done |
 
