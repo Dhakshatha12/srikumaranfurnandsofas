@@ -1,42 +1,38 @@
-import { Categories } from '@/components/home/categories';
+import type { Metadata } from 'next';
 import { Creations } from '@/components/home/creations';
 import { FabricBand, type PicturedMaterial } from '@/components/home/fabric-band';
 import { Hero } from '@/components/home/hero';
 import { Introduction } from '@/components/home/introduction';
-import { PopularSofas } from '@/components/home/popular-sofas';
+import { OnGoogle } from '@/components/home/on-google';
+import { Shapes } from '@/components/home/shapes';
 import { Testimonials } from '@/components/home/testimonials';
+import { WallStudio } from '@/components/home/wall-studio';
 import { EnquiryBand } from '@/components/ui/enquiry-band';
-import { SampleTag } from '@/components/ui/photo';
-import {
-  getCategories,
-  getFeaturedCreations,
-  getFeaturedModels,
-  getMaterials,
-  getSiteContent,
-  getTestimonials,
-} from '@/lib/api';
+import { getCreations, getMaterials, getShapes, getSiteContent, getTestimonials } from '@/lib/api';
 import { getEnquiryLink } from '@/lib/enquiry';
 
+export const metadata: Metadata = { alternates: { canonical: '/' } };
+
 export default async function HomePage() {
-  const [content, categories, models, materials, creations, testimonials] = await Promise.all([
+  const [{ whatsappNumber, foundedYear }, shapes, materials, creations, testimonials] = await Promise.all([
     getSiteContent(),
-    getCategories(),
-    getFeaturedModels(),
+    getShapes(),
     getMaterials(),
-    getFeaturedCreations(),
+    getCreations(),
     getTestimonials(),
   ]);
-  const enquiry = getEnquiryLink(content.whatsappNumber);
+  const enquiry = getEnquiryLink(whatsappNumber);
 
   return (
     <>
-      <Hero image={content.heroImage} enquiry={enquiry} />
-      <Introduction />
-      <Categories categories={categories} />
-      <PopularSofas models={models} />
-      <FabricBand materials={materials.filter((material): material is PicturedMaterial => material.texture !== null)} sampleTag={<SampleTag className="top-0 right-0" />} />
+      <Hero enquiry={enquiry} foundedYear={foundedYear} />
+      <WallStudio />
+      <Shapes shapes={shapes} />
+      <FabricBand materials={materials.filter((material): material is PicturedMaterial => material.texture !== null)} />
+      <Introduction foundedYear={foundedYear} />
       <Creations projects={creations} />
       <Testimonials testimonials={testimonials} />
+      <OnGoogle />
       <EnquiryBand enquiry={enquiry} />
     </>
   );

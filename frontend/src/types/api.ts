@@ -148,3 +148,49 @@ export interface PublicSiteSettingDto {
   key: string;
   value: unknown;
 }
+
+export interface ProductMaterialCompatibilityDto {
+  id: string;
+  productId: string;
+  materialId: string;
+  materialName: string;
+  materialSlug: string;
+  materialColorId: string | null;
+  colorName: string | null;
+  hexCode: string | null;
+  isDefault: boolean;
+  isAvailable: boolean;
+  notes: string | null;
+}
+
+export interface ProductDetailDto extends ProductSummaryDto {
+  description: string | null;
+  dimensions: Record<string, unknown> | null;
+  specifications: Record<string, unknown> | null;
+  configurationOptions: Record<string, unknown> | unknown[] | null;
+  seoTitle: string | null;
+  seoDescription: string | null;
+  images: MediaAssetDto[];
+  compatibleMaterials: ProductMaterialCompatibilityDto[];
+  activeVisualizerModelId: string | null;
+}
+
+export interface CreateEnquiryRequest {
+  productId?: string | undefined;
+  materialId?: string | undefined;
+  materialColorId?: string | undefined;
+  categoryName?: string | undefined;
+  modelName?: string | undefined;
+  referenceCode?: string | undefined;
+  materialName?: string | undefined;
+  colorName?: string | undefined;
+  configurationSummary?: string | undefined;
+  productPath?: string | undefined;
+  customerName?: string | undefined;
+  customerPhone?: string | undefined;
+  customerMessage?: string | undefined;
+  sourcePath?: string | undefined;
+  enquiryChannel?: EnquiryChannel | undefined;
+}
+
+export type EnquiryChannel = 'whatsapp' | 'manual';

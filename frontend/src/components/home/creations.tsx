@@ -1,12 +1,9 @@
-import { Photo } from '@/components/ui/photo';
-import { TextLink } from '@/components/ui/text-link';
+import { CreationCard } from '@/components/creations/creation-card';
 import { GoldRule } from '@/components/ui/gold-rule';
+import { TextLink } from '@/components/ui/text-link';
 import type { CustomerProject } from '@/types/domain';
 
-/** For example "L-shaped, rust velvet". Leaves out anything the project does not record. */
-const describe = ({ categoryName, materialName, colourName }: CustomerProject) =>
-  [categoryName, [colourName, materialName].filter(Boolean).join(' ').toLowerCase()].filter(Boolean).join(', ');
-
+/** Appears once there are photographs of finished sofas. */
 export function Creations({ projects }: { projects: CustomerProject[] }) {
   if (projects.length === 0) return null;
   return (
@@ -18,16 +15,10 @@ export function Creations({ projects }: { projects: CustomerProject[] }) {
         </h2>
         <TextLink href="/creations">See our creations</TextLink>
       </div>
-      <ul className="mt-12 grid gap-x-8 gap-y-12 md:mt-16 md:grid-cols-12">
-        {projects.map((project, index) => (
-          <li key={project.id} className={index % 2 === 0 ? 'md:col-span-7' : 'md:col-span-5 md:mt-40'}>
-            <Photo
-              image={project.coverImage}
-              sizes="(min-width: 48rem) 55vw, 100vw"
-              className={index % 2 === 0 ? 'aspect-[4/3]' : 'aspect-[4/3] md:aspect-[4/5]'}
-            />
-            <h3 className="mt-4 type-title">{project.title}</h3>
-            <p className="text-stone">{describe(project)}</p>
+      <ul className="mt-12 grid gap-x-8 gap-y-12 md:mt-16 md:grid-cols-2">
+        {projects.slice(0, 2).map((project) => (
+          <li key={project.id}>
+            <CreationCard project={project} sizes="(min-width: 48rem) 45vw, 100vw" />
           </li>
         ))}
       </ul>

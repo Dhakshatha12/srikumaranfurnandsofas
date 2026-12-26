@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { CategoryDto, CustomerProjectDto, MaterialDto, MediaAssetDto, ProductSummaryDto } from '@/types/api';
-import { toCategory, toCreations, toMaterial, toModel, toSiteContent } from './from-api';
+import { business } from '@/content/business';
+import type { CustomerProjectDto, MaterialDto, MediaAssetDto, ProductDetailDto, ProductSummaryDto } from '@/types/api';
+import { toCreations, toMaterial, toModel, toModelDetail, toSiteContent } from './from-api';
 
 const STORAGE = 'https://demo.supabase.co';
 
@@ -19,18 +20,7 @@ const photo = (over: Partial<MediaAssetDto> = {}): MediaAssetDto => ({
   ...over,
 });
 
-const category: CategoryDto = {
-  id: 'c1',
-  name: 'L-shaped',
-  slug: 'l-shaped',
-  description: null,
-  coverImageBucket: 'product-images',
-  coverImagePath: 'optimized/c 1/cover.webp',
-  coverImageAlt: 'An L-shaped sofa',
-  availabilityStatus: 'available',
-  isFeatured: true,
-  sortOrder: 3,
-};
+const category = { id: 'c1', name: 'L-shaped' };
 
 const product: ProductSummaryDto = {
   id: 'p1',
@@ -93,7 +83,8 @@ const materialPhoto = (imageRole: MaterialDto['images'][number]['imageRole'], ma
 
 describe('photos', () => {
   it('builds the public storage address, escaping each part of the path', () => {
-    expect(toCategory(category, STORAGE).coverImage?.url).toBe(
+    const primaryImage = photo({ storageBucket: 'product-images', optimizedPath: 'optimized/c 1/cover.webp' });
+    expect(toModel({ ...product, primaryImage }, STORAGE).coverImage?.url).toBe(
       'https://demo.supabase.co/storage/v1/object/public/product-images/optimized/c%201/cover.webp',
     );
   });
@@ -105,12 +96,38 @@ describe('photos', () => {
   });
 
   it('names the missing setting when a photo exists but the storage address does not', () => {
-    expect(() => toCategory(category, undefined)).toThrow(/NEXT_PUBLIC_SUPABASE_URL/);
+    expect(() => toModel({ ...product, primaryImage: photo() }, undefined)).toThrow(/NEXT_PUBLIC_SUPABASE_URL/);
   });
 
   it('needs no storage address when there is no photo', () => {
-    expect(toCategory({ ...category, coverImagePath: null }, undefined).coverImage).toBeNull();
     expect(toModel(product, undefined).coverImage).toBeNull();
+  });
+});
+
+describe('toModelDetail', () => {
+  const detail: ProductDetailDto = {
+    ...product,
+    description: null,
+    dimensions: { width_cm: 210, seatHeight: '45 cm', note: '[CONFIRM: depth]', nested: { a: 1 } },
+    specifications: { frame: 'Hardwood' },
+    images: [photo({ id: 'second', sortOrder: 1 }), photo({ id: 'main', isPrimary: true, sortOrder: 5 })],
+    configurationOptions: null,
+    seoTitle: null,
+    seoDescription: null,
+    activeVisualizerModelId: null,
+    compatibleMaterials: [],
+  };
+
+  it('turns saved measurements into readable rows and leaves out what is not confirmed', () => {
+    expect(toModelDetail(detail, STORAGE).details).toEqual([
+      { label: 'Width', value: '210 cm' },
+      { label: 'Seat height', value: '45 cm' },
+      { label: 'Frame', value: 'Hardwood' },
+    ]);
+  });
+
+  it('puts the primary photo first', () => {
+    expect(toModelDetail(detail, STORAGE).photos.map(({ id }) => id)).toEqual(['main', 'second']);
   });
 });
 
@@ -144,24 +161,24 @@ describe('toMaterial', () => {
 });
 
 describe('toSiteContent', () => {
-  it('treats everything missing as not confirmed', () => {
-    expect(toSiteContent([])).toEqual({
-      foundedYear: null,
-      heroImage: null,
-      whatsappNumber: null,
-      contact: { phone: null, email: null, addressLines: [], openingHours: null },
-    });
+  const own = {
+    foundedYear: business.foundedYear,
+    whatsappNumber: business.whatsappNumber,
+    contact: { phone: business.phone, email: null, addressLines: business.addressLines, openingHours: null },
+  };
+
+  it('uses the facts the site already knows when nothing is saved', () => {
+    expect(toSiteContent([])).toEqual(own);
   });
 
   it('never lets a placeholder reach the page', () => {
-    const content = toSiteContent([
+    const settings = [
       { key: 'business.established_year', value: '[CONFIRM: 2000 OR 2018]' },
       { key: 'contact.whatsapp_number', value: '[PLACEHOLDER_SET_IN_PROD]' },
       { key: 'contact.phone', value: '  ' },
-    ]);
-    expect(content.foundedYear).toBeNull();
-    expect(content.whatsappNumber).toBeNull();
-    expect(content.contact.phone).toBeNull();
+      { key: 'contact.address_lines', value: ['[CONFIRM]'] },
+    ];
+    expect(toSiteContent(settings)).toEqual(own);
   });
 
   it.each([2000, '2000'])('reads a confirmed year given as %j', (value) => {

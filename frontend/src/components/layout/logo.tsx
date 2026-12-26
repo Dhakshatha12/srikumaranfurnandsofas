@@ -5,11 +5,15 @@ const marks = {
   dark: { src: '/brand/mark-dark.svg', name: 'text-ivory' },
 } as const;
 
-/**
- * The horizontal logo, without the "Since" line: the founding year is not confirmed.
- * `on` is the background it sits on.
- */
-export function Logo({ on, size = 'small' }: { on: keyof typeof marks; size?: 'small' | 'large' }) {
+interface LogoProps {
+  /** The background it sits on. */
+  on: keyof typeof marks;
+  size?: 'small' | 'large';
+  foundedYear: number;
+}
+
+/** The horizontal logo. The "Since" line only appears large, where it can be read. */
+export function Logo({ on, size = 'small', foundedYear }: LogoProps) {
   const large = size === 'large';
   return (
     <span className={`flex items-center ${large ? 'gap-4 sm:gap-6' : 'gap-3 sm:gap-4'} ${marks[on].name}`}>
@@ -32,6 +36,7 @@ export function Logo({ on, size = 'small' }: { on: keyof typeof marks; size?: 's
         >
           FURN AND SOFAS
         </span>
+        {large && <span className={`mt-4 ${on === 'dark' ? 'text-champagne' : 'text-gold'}`}>Crafting comfort since {foundedYear}</span>}
       </span>
     </span>
   );

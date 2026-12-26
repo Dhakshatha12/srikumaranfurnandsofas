@@ -9,13 +9,8 @@ import type { Material, MediaAsset } from '@/types/domain';
 /** The band is made of the photograph, so a fabric needs one to appear here. */
 export type PicturedMaterial = Material & { texture: MediaAsset };
 
-interface FabricBandProps {
-  materials: PicturedMaterial[];
-  sampleTag: React.ReactNode;
-}
-
 /** Choosing a fabric fills the full width of the page with it. */
-export function FabricBand({ materials, sampleTag }: FabricBandProps) {
+export function FabricBand({ materials }: { materials: PicturedMaterial[] }) {
   const [first] = materials;
   const [selected, setSelected] = useState(first?.slug);
   // The old fabric stays visible until the new photograph has loaded.
@@ -28,7 +23,7 @@ export function FabricBand({ materials, sampleTag }: FabricBandProps) {
   const prepare = (slug: string) => setRequested((slugs) => (slugs.has(slug) ? slugs : new Set(slugs).add(slug)));
 
   return (
-    <section aria-labelledby="fabrics" className="relative isolate bg-teal md:flex md:min-h-[52rem] md:items-end">
+    <section aria-labelledby="fabrics" className="relative isolate bg-teal md:flex md:min-h-[58rem] md:items-end">
       <div className="relative h-[24rem] overflow-hidden md:absolute md:inset-0 md:-z-10 md:h-auto">
         {materials
           .filter(({ slug }) => requested.has(slug))
@@ -54,7 +49,6 @@ export function FabricBand({ materials, sampleTag }: FabricBandProps) {
               />
             </m.div>
           ))}
-        {sampleTag}
       </div>
       <div className="bg-ivory px-5 py-14 sm:px-12 md:ml-[max(0rem,(100vw-86rem)/2)] md:w-[27rem] md:py-16">
         <h2 id="fabrics" className="type-title">
@@ -66,7 +60,7 @@ export function FabricBand({ materials, sampleTag }: FabricBandProps) {
             <label
               key={slug}
               onPointerEnter={() => prepare(slug)}
-              className="flex min-h-14 cursor-pointer items-center type-option text-stone/80 transition-colors duration-200 hover:text-teal has-checked:text-teal has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-teal"
+              className="flex min-h-12 cursor-pointer items-center type-option text-stone transition-colors duration-200 hover:text-teal has-checked:text-teal has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-teal"
             >
               <input
                 type="radio"
@@ -87,7 +81,7 @@ export function FabricBand({ materials, sampleTag }: FabricBandProps) {
             </label>
           ))}
         </fieldset>
-        <div aria-live="polite" className="mt-8 min-h-32 text-stone">
+        <div aria-live="polite" className="mt-8 min-h-36 text-stone">
           {material.description && <p>{material.description}</p>}
           <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
             {material.variants.map((variant) => (
@@ -102,7 +96,7 @@ export function FabricBand({ materials, sampleTag }: FabricBandProps) {
             ))}
           </ul>
         </div>
-        <TextLink href="/materials">See all fabrics</TextLink>
+        <TextLink href="/materials">Compare the fabrics</TextLink>
       </div>
     </section>
   );

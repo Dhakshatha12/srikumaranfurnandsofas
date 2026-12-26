@@ -48,7 +48,8 @@ Set these in the Vercel project settings, never in the repository. **Do not set 
 ## Please settle before the first deployment
 
 1. **Supabase.** With `NODE_ENV=production` and `DATA_SOURCE=stub`, the backend refuses to start. Until Supabase is
-   connected, a preview can only show the frontend's labelled sample content.
+   connected, a preview can only show the frontend's own content (`NEXT_PUBLIC_USE_SAMPLE_DATA=true`): no products,
+   photographs of finished sofas or testimonials.
 2. **Rate limit.** The backend allows 60 requests a minute per address, and counts every request. Calls made by the
    frontend's server do not carry the visitor's address, so all visitors may share one limit. Answers are reused for five
    minutes, which keeps the number low today, but it will grow with the product pages. The count is also kept in memory,
@@ -73,7 +74,8 @@ For local work, run the two apps separately: start the backend with `npm start`,
 ## After the first preview deployment
 
 - [ ] `/api/v1/health` answers with status 200, and shows `supabase` as its data source once connected.
-- [ ] `/`, `/about` and `/contact` load.
+- [ ] `/`, `/sofas`, `/visualiser`, `/materials`, `/creations`, `/about` and `/contact` load.
+- [ ] After an enquiry, one new row without a name or message appears in the enquiries.
 - [ ] `/api/v1/admin/me` refuses a request without a sign-in.
 - [ ] No secret appears in the page source or the browser's network list.
 - [ ] Production is deployed only after both developers and the owners approve.

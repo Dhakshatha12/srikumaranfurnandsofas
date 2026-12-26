@@ -1,8 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import { useRef } from 'react';
 import { navigation } from '@/lib/navigation';
+import { NavLink } from './nav-link';
 
 // The browser's own dialog traps focus, closes on Escape and returns focus to the button.
 export function MobileMenu({ logo, enquiry }: { logo: React.ReactNode; enquiry: React.ReactNode }) {
@@ -10,7 +10,7 @@ export function MobileMenu({ logo, enquiry }: { logo: React.ReactNode; enquiry: 
   const close = () => dialog.current?.close();
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         type="button"
         onClick={() => dialog.current?.showModal()}
@@ -22,7 +22,7 @@ export function MobileMenu({ logo, enquiry }: { logo: React.ReactNode; enquiry: 
       <dialog
         ref={dialog}
         aria-label="Menu"
-        className="m-0 h-dvh max-h-none w-full max-w-none bg-teal text-ivory backdrop:bg-teal-deep"
+        className="drawer m-0 h-dvh max-h-none w-full max-w-none bg-teal text-ivory"
       >
         <div className="flex min-h-full flex-col">
           <div className="shell flex h-20 shrink-0 items-center justify-between">
@@ -36,17 +36,17 @@ export function MobileMenu({ logo, enquiry }: { logo: React.ReactNode; enquiry: 
             </button>
           </div>
           <nav aria-label="Main" className="shell flex flex-1 flex-col justify-center py-8">
-            <ul>
+            <ul className="short:columns-2">
               {navigation.map(({ href, label }) => (
                 <li key={href}>
-                  <Link href={href} onClick={close} className="block py-2.5 type-option">
+                  <NavLink href={href} onClick={close} className="inline-block py-2 type-option">
                     {label}
-                  </Link>
+                  </NavLink>
                 </li>
               ))}
             </ul>
           </nav>
-          <div className="shell pb-10" onClick={close}>
+          <div className="shell pb-[calc(2.5rem+env(safe-area-inset-bottom))]" onClick={close}>
             {enquiry}
           </div>
         </div>

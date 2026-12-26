@@ -3,6 +3,7 @@ import type {
   CustomerProjectDto,
   MaterialDto,
   MediaAssetDto,
+  ProductDetailDto,
   ProductSummaryDto,
   PublicSiteSettingDto,
   StorageBucketName,
@@ -13,10 +14,11 @@ import type {
   Material,
   MediaAsset,
   SiteContentPublic,
-  SofaCategory,
+  SofaModel,
   SofaModelSummary,
   Testimonial,
 } from '@/types/domain';
+import { business } from '@/content/business';
 
 /** Address of the Supabase project, which serves the photos. */
 type Storage = string | undefined;
@@ -33,31 +35,38 @@ const toPhoto = (image: MediaAssetDto, storage: Storage): MediaAsset => ({
   altText: image.altText,
 });
 
-export const toCategory = (category: CategoryDto, storage: Storage): SofaCategory => ({
-  id: category.id,
-  slug: category.slug,
-  name: category.name,
-  description: category.description,
-  coverImage:
-    category.coverImageBucket && category.coverImagePath
-      ? {
-          id: `${category.id}-cover`,
-          url: photoUrl(category.coverImageBucket, category.coverImagePath, storage),
-          altText: category.coverImageAlt ?? '',
-        }
-      : null,
-  availabilityStatus: category.availabilityStatus,
-  isFeatured: category.isFeatured,
-  displayOrder: category.sortOrder,
-});
+const primaryFirst = (images: MediaAssetDto[]) =>
+  [...images].sort((a, b) => Number(b.isPrimary) - Number(a.isPrimary) || a.sortOrder - b.sortOrder);
 
 export const toModel = (product: ProductSummaryDto, storage: Storage): SofaModelSummary => ({
   id: product.id,
   slug: product.slug,
   name: product.name,
   referenceCode: product.referenceCode,
+  categorySlug: product.categorySlug,
   categoryName: product.categoryName,
   coverImage: product.primaryImage && toPhoto(product.primaryImage, storage),
+});
+
+/** "seat_height_cm" becomes "Seat height" and "cm". */
+function toDetail([key, value]: [string, unknown]): { label: string; value: string }[] {
+  if (typeof value !== 'string' && typeof value !== 'number') return [];
+  const text = confirmedText(String(value));
+  if (!text) return [];
+  const words = key.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().split(/[_\s]+/);
+  const unit = words.length > 1 && /^(cm|mm|m|kg|in|ft)$/.test(words.at(-1)!) ? words.pop() : undefined;
+  const label = words.join(' ');
+  return [{ label: label.charAt(0).toUpperCase() + label.slice(1), value: unit ? `${text} ${unit}` : text }];
+}
+
+export const toModelDetail = (product: ProductDetailDto, storage: Storage): SofaModel => ({
+  ...toModel(product, storage),
+  description: product.description ?? product.shortDescription,
+  photos: primaryFirst(product.images).map((image) => toPhoto(image, storage)),
+  details: [...Object.entries(product.dimensions ?? {}), ...Object.entries(product.specifications ?? {})].flatMap(toDetail),
+  fabrics: product.compatibleMaterials
+    .filter(({ isAvailable }) => isAvailable)
+    .map(({ id, materialName, colorName, hexCode }) => ({ id, name: materialName, colour: colorName, hex: hexCode })),
 });
 
 export function toMaterial(material: MaterialDto, storage: Storage): Material {
@@ -68,6 +77,7 @@ export function toMaterial(material: MaterialDto, storage: Storage): Material {
     slug: material.slug,
     name: material.name,
     description: material.description,
+    care: material.careInstructions,
     texture: texture ? toPhoto(texture, storage) : null,
     variants: material.colors
       .filter(({ isAvailable }) => isAvailable)
@@ -82,15 +92,18 @@ export const toCreations = (
   storage: Storage,
 ): CustomerProject[] =>
   projects.flatMap((project) => {
-    const image = project.images.find(({ isPrimary }) => isPrimary) ?? project.images[0];
-    if (!image) return [];
+    const [first, ...others] = primaryFirst(project.images);
+    if (!first) return [];
     return {
       id: project.id,
+      slug: project.slug,
       title: project.title,
+      description: project.description,
+      photos: [first, ...others].map((image) => toPhoto(image, storage)),
       categoryName: categories.find(({ id }) => id === project.categoryId)?.name ?? null,
       materialName: project.materialLabel,
       colourName: project.colorLabel,
-      coverImage: toPhoto(image, storage),
+      coverImage: toPhoto(first, storage),
     };
   });
 
@@ -112,15 +125,15 @@ export function toSiteContent(settings: PublicSiteSettingDto[]): SiteContentPubl
   const text = (key: string) => confirmedText(values.get(key));
 
   const year = String(values.get('business.established_year') ?? '');
-  const addressLines = values.get('contact.address_lines');
+  const saved = values.get('contact.address_lines');
+  const lines = Array.isArray(saved) ? saved.flatMap((line) => confirmedText(line) ?? []) : [];
   return {
-    foundedYear: /^\d{4}$/.test(year) ? Number(year) : null,
-    heroImage: null, // the backend has no hero photo yet
-    whatsappNumber: text('contact.whatsapp_number'),
+    foundedYear: /^\d{4}$/.test(year) ? Number(year) : business.foundedYear,
+    whatsappNumber: text('contact.whatsapp_number') ?? business.whatsappNumber,
     contact: {
-      phone: text('contact.phone'),
+      phone: text('contact.phone') ?? business.phone,
       email: text('contact.email'),
-      addressLines: Array.isArray(addressLines) ? addressLines.flatMap((line) => confirmedText(line) ?? []) : [],
+      addressLines: lines.length > 0 ? lines : business.addressLines,
       openingHours: text('contact.opening_hours'),
     },
   };

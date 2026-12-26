@@ -2,6 +2,8 @@ import type { ApiErrorCode, ApiErrorResponse } from '@/types/api';
 
 /** How long content may be reused. If a refresh fails, Next.js keeps serving the last good answer. */
 const REVALIDATE_SECONDS = 300;
+/** A backend that hangs must not hold up a page: without an answer by then, the page does without. */
+const PATIENCE_MS = 8_000;
 
 export class ApiError extends Error {
   constructor(
@@ -24,6 +26,7 @@ export async function request<T>(baseUrl: string, path: string): Promise<T> {
   const response = await fetch(`${baseUrl}/api/v1${path}`, {
     headers: { Accept: 'application/json' },
     next: { revalidate: REVALIDATE_SECONDS },
+    signal: AbortSignal.timeout(PATIENCE_MS),
   });
 
   const text = await response.text();
