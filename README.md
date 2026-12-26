@@ -9,14 +9,12 @@
 | **Business** | Sri Kumaran Furn and Sofas |
 | **Tagline** | Crafting Comfort Since `[CONFIRM: 2000 OR 2018]` *(see discrepancy notice below)* |
 | **Established** | `[CONFIRM: 2000 OR 2018]` *(prior docs: 2018 · latest backend prompt: 2000)* |
-| **Business Type** | Sofa Manufacturing & Customisation Business (**not** a retail showroom) |
-| **Product Model** | Premium Digital Showcase, 3D Customisation Experience & WhatsApp Enquiry Platform |
-| **Root Structure** | `frontend/` (Elango) · `backend/` (Dhakshatha) · `database/` (Dhakshatha) · `docs/` (Shared) |
-| **Frontend Owner** | **Elango** — Complete Frontend Development & Visual Experience (`feature/elango-*`) |
-| **Backend Owner** | **Dhakshatha** — Complete Backend, Database, Infrastructure & Technical Operations (`feature/backend-*`) |
-| **Repository** | `https://github.com/Dhakshatha12/srikumaranfurnandsofas` |
-| **Backend & DB State** | **`READY FOR CONTROLLED SUPABASE CONNECTION`** — **NOT** production-ready; live Supabase is **NOT** connected |
-| **Frontend State** | `frontend/` untouched (reserved for Elango) |
+| **Frontend** | Next.js `16.5.3` App Router, React `19.3.1`, TypeScript `6.0.3`, Tailwind CSS `4.3.5`, `motion`, Vitest, Playwright (Stages 1–2 implemented by Elango in `frontend/`) |
+| **Backend** | **NestJS 11**, TypeScript `5.8`, Swagger (`/api/docs`), `class-validator`, `@nestjs/throttler`, `helmet`, `@supabase/supabase-js`, Jest/Supertest (`backend/`) |
+| **Database** | Supabase PostgreSQL (`supabase/migrations/20261226000001..000005`, **15 tables**, **5 Storage buckets**, `supabase/seed.sql`, `supabase/config.toml`) — live Supabase `rhtwsbzixwzzxyikqdaz` (`ACTIVE_HEALTHY`, Postgres `17.12`, `eu-west-1`) **not yet migrated** |
+| **Deployment** | **Vercel Services** (`vercel.json`: `frontend` → `/*`, `backend` → `/api/*`, server binding `BACKEND_URL` injected into `frontend`) — **not yet deployed** |
+| **Git Branch** | Working on **`feature/backend-api`** (branched from `main` synced at `c2d1e9c` with Elango's PR #1) |
+| **Established Year** | `foundedYear: null` until owners confirm **`2000` vs `2018`** *(Elango's test suite enforces no unconfirmed year appears in UI copy)* |
 
 ---
 
@@ -28,23 +26,22 @@
 
 ---
 
-## Documentation & Foundation Index
+## Documentation & Architecture Index
 
-| Path | Purpose | Primary Audience |
-| :--- | :--- | :--- |
-| **[README.md](./README.md)** *(this file)* | Executive overview, ownership split, discrepancy notice, modules, open decisions & sign-off | Both developers & business owners |
-| **[backend/README.md](./backend/README.md)** | Zero-dependency TypeScript backend foundation, `.env.example`, commands & offline test suite | Dhakshatha + Elango (API integration) |
-| **[database/README.md](./database/README.md)** | Migration order, isolated local testing, first-admin provisioning & recovery | Dhakshatha |
-| **[database/SCHEMA.md](./database/SCHEMA.md)** | Complete ER diagram & field-by-field design for all **14 PostgreSQL tables** | Both developers |
-| **[database/STORAGE_POLICY_PLAN.md](./database/STORAGE_POLICY_PLAN.md)** | All **5 Supabase Storage buckets**, paths, MIME/size rules, public-bucket caveat & delivery | Dhakshatha + Elango |
-| **[docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)** | System architecture, stack choices, 3D visualiser & media architecture, environments & CI/CD | Both developers |
-| **[docs/TEAM_RESPONSIBILITIES.md](./docs/TEAM_RESPONSIBILITIES.md)** | Mandatory Elango (Frontend) vs Dhakshatha (Backend/Infra) ownership & handoffs | Both developers |
-| **[docs/API_AND_DATABASE_CONTRACTS.md](./docs/API_AND_DATABASE_CONTRACTS.md)** | API contract summary aligned to `backend/src/types/` and `database/migrations/` | Both developers |
-| **[docs/SUPABASE_CONNECTION_CHECKLIST.md](./docs/SUPABASE_CONNECTION_CHECKLIST.md)** | Controlled step-by-step gates before connecting to a hosted Supabase project | Dhakshatha + Owners |
-| **[docs/PRODUCTION_MIGRATION_PLAN.md](./docs/PRODUCTION_MIGRATION_PLAN.md)** | Pre-flight backup, migration execution order, verification queries & rollback plan | Dhakshatha |
-| **[docs/ROADMAP.md](./docs/ROADMAP.md)** | Staged Phase 0–12 plan with parallel tracks & completion criteria | Both developers & owners |
-| **[docs/GIT_COLLABORATION.md](./docs/GIT_COLLABORATION.md)** | Branching (`main`, `develop`, `feature/elango-*`, `feature/backend-*`), PRs & secret hygiene | Both developers |
-| **[docs/TESTING_AND_SECURITY.md](./docs/TESTING_AND_SECURITY.md)** | 13-point security checklist, RLS/DB testing, Vitest/Playwright strategy & release evidence gate | Both developers |
+| Path | Purpose |
+| :--- | :--- |
+| **[README.md](./README.md)** *(this file)* | Project overview, current monorepo status, ownership & quick links |
+| **[docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)** | System architecture, rendering/caching, 3D visualiser & media rules |
+| **[docs/frontend-guide.md](./docs/frontend-guide.md)** | Elango's guide (incl. required `BACKEND_URL` Vercel Services update in `frontend/`) |
+| **[docs/backend-guide.md](./docs/backend-guide.md)** · **[backend/README.md](./backend/README.md)** | NestJS 11 module structure, local commands & env vars |
+| **[docs/api-contract.md](./docs/api-contract.md)** | Aligned API contract resolving `docs/API_REQUIREMENTS.md` (`{ data }` everywhere) |
+| **[docs/database-design.md](./docs/database-design.md)** | ER diagram & field-by-field schema design (`roles` + 14 core tables = **15 tables**) |
+| **[docs/deployment.md](./docs/deployment.md)** | Confirmed Vercel Services `vercel.json`, bindings, env scopes & rollout order |
+| **[docs/git-workflow.md](./docs/git-workflow.md)** | Mandatory `main` sync & feature-branch workflow |
+| **[docs/testing.md](./docs/testing.md)** · **[docs/TESTING_AND_SECURITY.md](./docs/TESTING_AND_SECURITY.md)** | Test commands, 13-point security checklist & pre-launch evidence gate |
+| **[supabase/README.md](./supabase/README.md)** · **[supabase/STORAGE_POLICY_PLAN.md](./supabase/STORAGE_POLICY_PLAN.md)** | Migrations `0001..0005`, first-admin provisioning & 5 Storage buckets |
+| **[docs/SUPABASE_CONNECTION_CHECKLIST.md](./docs/SUPABASE_CONNECTION_CHECKLIST.md)** · **[docs/PRODUCTION_MIGRATION_PLAN.md](./docs/PRODUCTION_MIGRATION_PLAN.md)** | Controlled Supabase connection & production migration/rollback checklists |
+| **[docs/supabase-nextjs-handoff/README.md](./docs/supabase-nextjs-handoff/README.md)** | Ready-to-copy `@supabase/ssr` helpers for Elango (with `getUser()` refresh fix) |
 
 ---
 
