@@ -14,6 +14,13 @@ Before a first preview:
 
 Before production, the critical backend fault in section N must also be fixed.
 
+## Found on the live site, 27 December 2026
+
+| Fault | Cause | Status |
+| --- | --- | --- |
+| No photo appeared on 26 of 27 pages | Vercel does not run Next's picture resizer for a site with several services: `/_next/image` answers 404 | Fixed in the frontend, which now uses ready-made sizes. Shown live after the next deployment |
+| Every `/api/...` address answers 500 | The backend stops while starting. The same happens locally in production mode without its settings, so missing settings are the likely cause | Open, for the backend owner. The first line of the function's log on Vercel names the missing setting |
+
 ## Where the brief and the repository differ
 
 | The brief expects | The repository has |

@@ -272,7 +272,11 @@ python scripts/render/textures.py public/fabrics
 node scripts/render/export.mts <models>
 blender -b --factory-startup -P scripts/render/render.py -- <models> <renders>
 python scripts/render/pack.py <renders> public/images
+node scripts/render/sizes.mts
 ```
+
+The last step stores each picture at the widths the pages ask for. Run it after adding or changing any picture. Vercel does
+not resize pictures for a site with several services, so without these copies they would not appear online.
 
 ---
 

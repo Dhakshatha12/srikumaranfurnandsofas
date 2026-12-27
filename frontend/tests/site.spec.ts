@@ -3,8 +3,12 @@ import { ALONE } from '../playwright.config';
 
 const PHOTO = '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="3"/>';
 
-/** The stand-in backend names photos that do not exist, so the browser is given a blank one in their place. */
-test.beforeEach(({ page }) => page.route(/_next\/image\?url=https/, (route) => route.fulfill({ contentType: 'image/svg+xml', body: PHOTO })));
+test.beforeEach(async ({ page }) => {
+  // The stand-in backend names photos that do not exist, so the browser is given a blank one in their place.
+  await page.route('https://demo.supabase.co/**', (route) => route.fulfill({ contentType: 'image/svg+xml', body: PHOTO }));
+  // Vercel does not resize pictures for a site with several services, but the local server does. Behave like Vercel.
+  await page.route('**/_next/image?*', (route) => route.fulfill({ status: 404 }));
+});
 
 const own = ['/', '/sofas', '/sofas/corner-sofa', '/sofas/category/l-shaped', '/visualiser', '/materials', '/creations', '/about', '/contact'];
 const fromBackend = ['/sofas/test-model', '/creations/test-creation'];
