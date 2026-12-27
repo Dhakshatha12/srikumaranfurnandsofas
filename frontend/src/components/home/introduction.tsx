@@ -9,10 +9,10 @@ export function Introduction({ foundedYear }: { foundedYear: number }) {
       <AnimatedMark className="h-56 md:col-span-4 md:h-[26rem]" />
       <div className="md:col-span-8 lg:col-span-7">
         <GoldRule />
-        <h2 className="mt-8 type-heading">We have been making sofas since {foundedYear}.</h2>
+        <h2 data-reveal="heading" className="mt-8 type-heading">We have been making sofas since {foundedYear}.</h2>
         <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
           {services.map(({ name, detail }) => (
-            <div key={name}>
+            <div key={name} data-reveal>
               <dt className="font-medium">{name}</dt>
               <dd className="mt-1 text-stone">{detail}</dd>
             </div>

@@ -35,7 +35,7 @@ function Details({ rows }: { rows: { label: string; value: string }[] }) {
   return (
     <dl className="mt-8">
       {rows.map(({ label, value }) => (
-        <div key={label} className="flex justify-between gap-6 border-t border-teal/20 py-3">
+        <div key={label} data-reveal className="flex justify-between gap-6 border-t border-teal/20 py-3">
           <dt className="text-stone">{label}</dt>
           <dd className="text-right">{value}</dd>
         </div>
@@ -71,8 +71,8 @@ function SofaLayout({ slug, name, description, crumb, photos, design, children }
           </ViewTransition>
         </div>
         <div className="max-lg:shell lg:pt-6">
-          <h1 className="type-heading">{name}</h1>
-          {description && <p className="mt-5 max-w-[34rem] text-lead whitespace-pre-line text-stone">{description}</p>}
+          <h1 className="enter-heading type-heading">{name}</h1>
+          {description && <p className="enter mt-5 max-w-[34rem] text-lead whitespace-pre-line text-stone">{description}</p>}
           {children}
         </div>
       </div>
@@ -99,7 +99,7 @@ function DesignPage({ design, whatsappNumber }: { design: StartingDesign; whatsa
         photos={[designPicture(design, 'corner'), designPicture(design, 'front')]}
         design={design}
       >
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="enter mt-8 flex flex-wrap gap-3 [--wait:0.2s]">
           <ButtonLink href={`/visualiser?${designToQuery(sofa)}`} tone="teal">
             Change size and fabric
           </ButtonLink>
@@ -107,18 +107,18 @@ function DesignPage({ design, whatsappNumber }: { design: StartingDesign; whatsa
             Ask about this sofa
           </EnquiryDialog>
         </div>
-        <h2 className="mt-14 type-title">As drawn</h2>
+        <h2 data-reveal="heading" className="mt-14 type-title">As drawn</h2>
         <Details rows={rows} />
         <p className="mt-4 text-stone">
           You can try widths from {width.min} to {width.max} cm{side && `, and sides from ${side.min} to ${side.max} cm`}. If your room needs something else, ask us.
         </p>
-        <h2 className="mt-14 type-title">See it in another fabric</h2>
+        <h2 data-reveal="heading" className="mt-14 type-title">See it in another fabric</h2>
         <ul className="mt-5 flex flex-wrap gap-x-6">
           {fabricSlugs.map((fabric) => (
             <li key={fabric}>
               <SiteLink
                 href={`/visualiser?${designToQuery({ ...sofa, fabric, colour: fabrics[fabric].colours[0].slug })}`}
-                className="inline-flex min-h-11 min-w-11 items-center underline decoration-1 underline-offset-8 hover:decoration-gold hover:decoration-2"
+                className="inline-flex min-h-11 min-w-11 items-center text-link"
               >
                 {fabrics[fabric].name}
               </SiteLink>
@@ -129,7 +129,7 @@ function DesignPage({ design, whatsappNumber }: { design: StartingDesign; whatsa
       </SofaLayout>
       <section aria-labelledby="similar" className="bg-linen section-space">
         <div className="shell">
-          <h2 id="similar" className="type-heading">
+          <h2 id="similar" data-reveal="heading" className="type-heading">
             You may also like
           </h2>
           <ul className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -162,7 +162,7 @@ export default async function SofaPage({ params }: Props) {
       crumb={shape ? { href: `/sofas/category/${shape.slug}`, label: shape.title } : { href: '/sofas', label: 'All sofas' }}
       photos={photos}
     >
-      <div className="mt-8">
+      <div className="enter mt-8 [--wait:0.2s]">
         <EnquiryDialog
           whatsappNumber={whatsappNumber}
           subject={`${model.name} (${model.referenceCode})`}
@@ -178,10 +178,10 @@ export default async function SofaPage({ params }: Props) {
       <Details rows={[{ label: 'Reference', value: model.referenceCode }, ...model.details]} />
       {model.fabrics.length > 0 && (
         <>
-          <h2 className="mt-14 type-title">Fabrics for this sofa</h2>
+          <h2 data-reveal="heading" className="mt-14 type-title">Fabrics for this sofa</h2>
           <ul className="mt-5 grid gap-x-8 sm:grid-cols-2">
             {model.fabrics.map(({ id, name, colour, hex }) => (
-              <li key={id} className="flex min-h-14 items-center gap-4 border-t border-teal/20">
+              <li key={id} data-reveal className="flex min-h-14 items-center gap-4 border-t border-teal/20">
                 {hex && <span aria-hidden="true" className="size-8 shrink-0" style={{ backgroundColor: hex }} />}
                 {[name, colour?.toLowerCase()].filter(Boolean).join(', ')}
               </li>

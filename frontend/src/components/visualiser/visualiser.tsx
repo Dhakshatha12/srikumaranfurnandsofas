@@ -114,7 +114,7 @@ export function Visualiser({ query, offered, whatsappNumber }: VisualiserProps) 
   };
 
   const pictured = shapeStories.find(({ slug }) => slug === design.shape)!.pictured;
-  const control = 'min-h-12 min-w-11 px-3 text-teal underline-offset-8 hover:underline sm:px-4';
+  const control = 'nav-link min-h-12 min-w-11 px-3 text-teal [--inset:0.75rem] sm:px-4 sm:[--inset:1rem]';
   // Without 3D there is nothing to turn or measure.
   const onlyIn3D = '[[data-3d=failed]~&]:hidden [[data-3d=unable]~&]:hidden';
 
@@ -145,7 +145,7 @@ export function Visualiser({ query, offered, whatsappNumber }: VisualiserProps) 
                 type="button"
                 aria-pressed={look.view === view}
                 onClick={() => setLook(({ request }) => ({ view, request: request + 1 }))}
-                className={`${control} aria-pressed:underline aria-pressed:decoration-gold`}
+                className={control}
               >
                 {label}
               </button>
@@ -169,7 +169,7 @@ export function Visualiser({ query, offered, whatsappNumber }: VisualiserProps) 
         <div className="flex min-h-12 flex-wrap items-center justify-between gap-x-6">
           <h1 className="type-title">Design your sofa</h1>
           {(undo || link !== designToQuery(first)) && (
-            <button type="button" onClick={undo ? () => change(undo) : startAgain} className="min-h-12 underline decoration-1 underline-offset-8 hover:underline-offset-4">
+            <button type="button" onClick={undo ? () => change(undo) : startAgain} className="min-h-12 text-link">
               {undo ? 'Undo' : 'Start again'}
             </button>
           )}
@@ -228,7 +228,7 @@ export function Visualiser({ query, offered, whatsappNumber }: VisualiserProps) 
                   className="cursor-pointer border border-transparent p-1 transition-colors duration-200 hover:border-gold/60 has-checked:border-teal has-focus-visible:outline-2 has-focus-visible:outline-offset-2"
                 >
                   <input type="radio" name={colourName} value={slug} checked={slug === design.colour} onChange={() => change({ colour: slug })} className="sr-only" />
-                  <span className="block size-11" style={{ backgroundColor: hex }} />
+                  <span className="swatch block size-11" style={{ backgroundColor: hex }} />
                   <span className="sr-only">{label}</span>
                 </label>
               ))}
@@ -259,7 +259,9 @@ export function Visualiser({ query, offered, whatsappNumber }: VisualiserProps) 
             {describeDesign(design).map(({ label, value }) => (
               <div key={label} className="flex justify-between gap-6 border-t border-teal/20 py-2.5">
                 <dt className="text-stone">{label}</dt>
-                <dd className="text-right">{value}</dd>
+                <dd key={value} className="changed text-right">
+                  {value}
+                </dd>
               </div>
             ))}
           </dl>
@@ -267,11 +269,11 @@ export function Visualiser({ query, offered, whatsappNumber }: VisualiserProps) 
             <EnquiryDialog whatsappNumber={whatsappNumber} subject={`My own design, ${name.toLowerCase()}`} choices={describeDesign(design)} path={path} tone="teal">
               Ask about this sofa
             </EnquiryDialog>
-            <button type="button" onClick={copy} className="min-h-12 underline decoration-1 underline-offset-8 hover:underline-offset-4">
+            <button type="button" onClick={copy} className="min-h-12 text-link">
               Copy a link to this design
             </button>
             <p role="status" className="min-h-7 text-center text-stone">
-              {copied === 'yes' && 'Link copied.'}
+              {copied === 'yes' && <span className="changed inline-block">Link copied.</span>}
               {copied === 'failed' && 'Your browser did not allow copying. Copy the address of this page instead.'}
             </p>
           </div>

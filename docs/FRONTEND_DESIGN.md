@@ -136,14 +136,18 @@ Normal text needs at least 4.5. Champagne on ivory scores only 1.7, so it must n
 
 - 12-column grid on desktop, 4 on phones. Content is at most 1280 px wide; photographs may run full width.
 - Square or barely rounded corners. Thin lines separate content, not shadows and boxes.
-- Images reveal once as they enter. Buttons and links respond within 200 ms.
+- All movement follows one idea, cloth over a frame, and lives in `src/app/motion.css`. A cover lifts off to open the site, covers lift off photographs as they are reached, and the next page is drawn across the last one.
+- To have something arrive when it is reached, mark it `data-reveal` (or `heading`, `photo`, `drawing`). At the top of a page use `enter` or `enter-heading`. Links in text use `text-link`, rows of links and choices `nav-link`.
+- Only position, opacity and clipping move, never sizes. Things arrive once. Nothing already on screen is hidden first, and nothing is hidden where scripts do not run.
+- Buttons and links respond at once.
 - With reduced motion turned on, movement stops and content simply appears.
 
 ### 5.5 Logo use
 
 - Light horizontal logo in the header, dark version in the footer, simplified mark for the browser icon and small sizes.
-- The animated logo plays once per visit in the homepage introduction, without its repeating shine. It never delays the page.
-- **Proposed:** the vel is a sacred symbol, so it appears only as part of the logo. It is never cropped, and never used as a pattern, bullet point or loading spinner.
+- The logo puts itself together on the opening cover, on the first page of a visit. The page loads beneath it. It lasts about two and a half seconds, and any touch, key or scroll ends it.
+- The animated logo also plays once per visit in the homepage introduction, without its repeating shine.
+- **Proposed:** the vel is a sacred symbol, so it appears only as part of the logo. It is never cropped, and never used as a pattern, bullet point or loading spinner. The opening shows the whole logo once and does not repeat.
 
 ---
 

@@ -1,8 +1,10 @@
 import { expect, type Page, test } from '@playwright/test';
 import { ALONE } from '../playwright.config';
 
-const PHOTO = '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="3"/>';
+const PHOTO = '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200"/>';
 
+// The opening has its own tests (motion.spec.ts).
+test.beforeEach(({ page }) => page.addInitScript(() => sessionStorage.setItem('sk-intro', '1')));
 test.beforeEach(async ({ page }) => {
   // The stand-in backend names photos that do not exist, so the browser is given a blank one in their place.
   await page.route('https://demo.supabase.co/**', (route) => route.fulfill({ contentType: 'image/svg+xml', body: PHOTO }));

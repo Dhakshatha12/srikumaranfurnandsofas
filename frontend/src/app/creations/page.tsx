@@ -20,14 +20,14 @@ export default async function CreationsPage() {
   return (
     <>
       <section className="shell pt-14 pb-14 md:pt-20">
-        <h1 className="type-page">Our creations</h1>
-        <p className="mt-6 max-w-[36rem] text-lead text-stone">
+        <h1 className="enter-heading type-page">Our creations</h1>
+        <p className="enter mt-6 max-w-[36rem] text-lead text-stone">
           {projects.length > 0
             ? 'Photographs of sofas we have finished and delivered.'
             : 'We keep this page for real photographs of sofas we have finished. For now, you can find photos on our Google page.'}
         </p>
         {projects.length === 0 && (
-          <a href={business.googleListing} target="_blank" rel="noopener noreferrer" className="button button-teal mt-8">
+          <a href={business.googleListing} target="_blank" rel="noopener noreferrer" className="enter button button-teal mt-8 [--wait:0.2s]">
             See the photos on Google
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
@@ -44,7 +44,7 @@ export default async function CreationsPage() {
       ) : (
         <section aria-labelledby="two-ways" className="bg-linen section-space">
           <div className="shell">
-            <h2 id="two-ways" className="type-heading">
+            <h2 id="two-ways" data-reveal="heading" className="type-heading">
               Two ways to begin
             </h2>
             <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2">

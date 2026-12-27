@@ -37,10 +37,10 @@ export function WallStudio() {
       {/* Everything fits on one screen, so the sofa is in sight while the slider moves. */}
       <div className="grid md:h-[clamp(42rem,100svh,60rem)] md:grid-rows-[auto_1fr_auto]">
         <div className="shell flex flex-wrap items-end justify-between gap-x-8 gap-y-4 pt-20 md:pt-[clamp(3rem,8svh,6rem)]">
-          <h2 id="wall" className="type-heading">
+          <h2 id="wall" data-reveal="heading" className="type-heading">
             How much wall do you have?
           </h2>
-          <p className="max-w-[26rem] text-lead text-stone lg:max-w-[21rem] lg:pb-1">Move the marker. The sofa is redrawn to fill the space, which is how we build them too.</p>
+          <p data-reveal className="max-w-[26rem] text-lead text-stone lg:max-w-[21rem] lg:pb-1">Move the marker. The sofa is redrawn to fill the space, which is how we build them too.</p>
         </div>
         <m.div className="md:min-h-0" onViewportEnter={play} viewport={{ once: true, amount: 0.6 }}>
           <SofaView
@@ -52,15 +52,17 @@ export function WallStudio() {
           />
         </m.div>
         <div className="shell grid items-center gap-x-12 gap-y-6 pb-16 md:grid-cols-12 md:pb-[clamp(2rem,6svh,4rem)]">
-          <div className="md:col-span-7" onPointerDown={takeOver}>
+          <div data-reveal className="md:col-span-7" onPointerDown={takeOver}>
             <Range label="Your wall" value={width} min={wall.min} max={wall.max} onChange={(chosen) => {
                 takeOver();
                 setWidth(chosen);
               }}
             />
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 md:col-span-5 md:gap-x-6 md:justify-end">
-            <p className="type-title">{shape}</p>
+          <div data-reveal className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 md:col-span-5 md:gap-x-6 md:justify-end">
+            <p key={shape} className="changed type-title">
+              {shape}
+            </p>
             <ButtonLink href={`/visualiser?${designToQuery(design)}`} tone="teal">
               Design this one
             </ButtonLink>

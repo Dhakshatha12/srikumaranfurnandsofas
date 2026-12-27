@@ -15,6 +15,7 @@ export function BackLink({ href, toPrevious = false, className = '', children }:
   return (
     <SiteLink
       href={href}
+      transitionTypes={['back']}
       onClick={(event) => {
         const newTab = event.metaKey || event.ctrlKey || event.shiftKey;
         // Only counts pages of this site. A browser without it follows the address.
@@ -24,7 +25,7 @@ export function BackLink({ href, toPrevious = false, className = '', children }:
       }}
       className={`group inline-flex min-h-12 items-center gap-2 ${className}`}
     >
-      <svg viewBox="0 0 10 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true" className="h-3.5">
+      <svg viewBox="0 0 10 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true" className="h-3.5 transition-transform duration-400 ease-settle group-hover:-translate-x-1">
         <path d="M8.5 1 1.5 8l7 7" />
       </svg>
       <span className="link-title">{children}</span>

@@ -28,12 +28,12 @@ function Swatch({ material, colour }: { material: Material; colour: MaterialColo
   const href = inThreeD(material, colour);
   const inside = (
     <>
-      <span aria-hidden="true" className="block h-16 transition-[height] duration-400 ease-settle group-hover:h-20" style={{ backgroundColor: colour.swatchHex }} />
+      <span aria-hidden="true" className="block h-20 origin-bottom scale-y-80 transition-[scale] duration-400 ease-settle group-hover:scale-y-100" style={{ backgroundColor: colour.swatchHex }} />
       <span className="mt-2 block text-sm">{colour.name}</span>
     </>
   );
   return (
-    <li className="flex min-h-28 w-20 items-end">
+    <li data-reveal className="flex min-h-28 w-20 items-end">
       {href ? (
         <SiteLink href={href} className="group block w-full">
           {inside}
@@ -51,8 +51,8 @@ export default async function MaterialsPage() {
   return (
     <>
       <section className="shell pt-14 pb-14 md:pt-20">
-        <h1 className="type-page">Fabrics</h1>
-        <p className="mt-6 max-w-[36rem] text-lead text-stone">
+        <h1 className="enter-heading type-page">Fabrics</h1>
+        <p className="enter mt-6 max-w-[36rem] text-lead text-stone">
           The cloth decides how a sofa feels and how it ages. Here is what each one is like to live with. Ask us which colours we can get now.
         </p>
       </section>
@@ -62,15 +62,15 @@ export default async function MaterialsPage() {
           <li key={material.id} className="border-t border-teal/20 first:border-t-0">
             <article id={material.slug} className={`mx-auto grid max-w-[96rem] items-stretch md:grid-cols-2 ${index % 2 ? 'md:[&>:first-child]:order-2' : ''}`}>
               {material.texture ? (
-                <Photo image={material.texture} sizes="(min-width: 96rem) 48rem, (min-width: 48rem) 50vw, 100vw" className="aspect-[4/3] md:aspect-auto md:min-h-[34rem]" />
+                <Photo image={material.texture} sizes="(min-width: 96rem) 48rem, (min-width: 48rem) 50vw, 100vw" className="aspect-[4/3] md:aspect-auto md:min-h-[34rem]" drift />
               ) : (
                 <div />
               )}
               <div className="flex flex-col justify-center px-5 py-12 sm:px-12 lg:px-20">
-                <h2 className="type-heading">{material.name}</h2>
-                {material.description && <p className="mt-4 max-w-[30rem] text-lead text-stone">{material.description}</p>}
+                <h2 data-reveal="heading" className="type-heading">{material.name}</h2>
+                {material.description && <p data-reveal className="mt-4 max-w-[30rem] text-lead text-stone">{material.description}</p>}
                 {material.care && (
-                  <p className="mt-4 max-w-[30rem] text-stone">
+                  <p data-reveal className="mt-4 max-w-[30rem] text-stone">
                     <strong className="font-medium text-teal">Looking after it. </strong>
                     {material.care}
                   </p>

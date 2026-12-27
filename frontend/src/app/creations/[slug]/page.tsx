@@ -35,15 +35,15 @@ export default async function CreationPage({ params }: Props) {
           <BackLink href="/creations" className="text-stone hover:text-teal">
             All creations
           </BackLink>
-          <h1 className="mt-4 type-page">{project.title}</h1>
-          <p className="mt-4 text-lead text-stone">{describeCreation(project)}</p>
+          <h1 className="enter-heading mt-4 type-page">{project.title}</h1>
+          <p className="enter mt-4 text-lead text-stone">{describeCreation(project)}</p>
         </header>
         {first && (
           <ViewTransition name={`creation-${project.slug}`} share="travel" default="none">
-            <Photo image={first} sizes="100vw" className="aspect-[4/3] md:aspect-[21/10]" priority />
+            <Photo image={first} sizes="100vw" className="aspect-[4/3] md:aspect-[21/10]" priority drift />
           </ViewTransition>
         )}
-        {project.description && <p className="shell mt-12 text-lead whitespace-pre-line">{project.description}</p>}
+        {project.description && <p data-reveal className="shell mt-12 text-lead whitespace-pre-line">{project.description}</p>}
         {others.length > 0 && (
           <ul className="shell mt-12 grid gap-8 md:grid-cols-2">
             {others.map((photo) => (

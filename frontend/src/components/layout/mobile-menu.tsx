@@ -15,7 +15,7 @@ export function MobileMenu({ logo, enquiry }: { logo: React.ReactNode; enquiry: 
         type="button"
         onClick={() => dialog.current?.showModal()}
         aria-haspopup="dialog"
-        className="-mr-3 inline-flex min-h-12 items-center px-3 font-medium"
+        className="-mr-3 inline-flex min-h-12 items-center px-3 font-medium nav-link [--inset:0.75rem]"
       >
         Menu
       </button>
@@ -30,15 +30,15 @@ export function MobileMenu({ logo, enquiry }: { logo: React.ReactNode; enquiry: 
             <button
               type="button"
               onClick={close}
-              className="-mr-3 inline-flex min-h-12 items-center px-3 font-medium"
+              className="-mr-3 inline-flex min-h-12 items-center px-3 font-medium nav-link [--inset:0.75rem]"
             >
               Close
             </button>
           </div>
           <nav aria-label="Main" className="shell flex flex-1 flex-col justify-center py-8">
             <ul className="short:columns-2">
-              {navigation.map(({ href, label }) => (
-                <li key={href}>
+              {navigation.map(({ href, label }, place) => (
+                <li key={href} className="unfold" style={{ '--place': place } as React.CSSProperties}>
                   <NavLink href={href} onClick={close} className="inline-block py-2 type-option">
                     {label}
                   </NavLink>
@@ -46,7 +46,7 @@ export function MobileMenu({ logo, enquiry }: { logo: React.ReactNode; enquiry: 
               ))}
             </ul>
           </nav>
-          <div className="shell pb-[calc(2.5rem+env(safe-area-inset-bottom))]" onClick={close}>
+          <div className="unfold shell pb-[calc(2.5rem+env(safe-area-inset-bottom))]" style={{ '--place': navigation.length } as React.CSSProperties} onClick={close}>
             {enquiry}
           </div>
         </div>

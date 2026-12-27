@@ -25,7 +25,7 @@ export function FabricStudio() {
           className="h-[20rem] sm:h-[30rem] lg:h-[40rem]"
         />
         <div className="px-5 pb-14 sm:px-12 lg:px-0 lg:pr-12 lg:pb-0">
-          <h2 id="try" className="type-title">
+          <h2 id="try" data-reveal="heading" className="type-title">
             Try them on a sofa
           </h2>
           <fieldset className="mt-6">
@@ -34,7 +34,7 @@ export function FabricStudio() {
               {fabricSlugs.map((slug) => (
                 <label
                   key={slug}
-                  className={`${focus} flex min-h-11 min-w-11 cursor-pointer items-center text-lead text-stone underline-offset-8 transition-colors duration-200 hover:text-teal has-checked:text-teal has-checked:underline has-checked:decoration-gold`}
+                  className={`${focus} flex min-h-11 min-w-11 cursor-pointer items-center text-lead text-stone nav-link hover:text-teal has-checked:text-teal`}
                 >
                   <input type="radio" name={`${name}-fabric`} checked={slug === fabric} onChange={() => setFabric(slug)} className="sr-only" />
                   {fabrics[slug].name}
@@ -46,9 +46,9 @@ export function FabricStudio() {
             <legend>Colour: {chosen.name}</legend>
             <div className="mt-2 -ml-1 flex flex-wrap gap-2">
               {fabrics[fabric].colours.map(({ slug, name: label, hex }) => (
-                <label key={slug} className={`${focus} cursor-pointer border border-transparent p-1 hover:border-gold/60 has-checked:border-teal`}>
+                <label key={slug} className={`${focus} cursor-pointer border border-transparent p-1 transition-colors duration-200 hover:border-gold/60 has-checked:border-teal`}>
                   <input type="radio" name={`${name}-colour`} checked={slug === chosen.slug} onChange={() => setColour(slug)} className="sr-only" />
-                  <span className="block size-10" style={{ backgroundColor: hex }} />
+                  <span className="swatch block size-10" style={{ backgroundColor: hex }} />
                   <span className="sr-only">{label}</span>
                 </label>
               ))}

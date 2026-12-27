@@ -12,14 +12,14 @@ export function DesignCard({ design, sizes, priority = false }: { design: Starti
   return (
     <SiteLink href={`/sofas/${slug}`} className="group block">
       <ViewTransition name={`sofa-${slug}`} share="travel" default="none">
-        <div className="relative aspect-[4/3] overflow-hidden bg-linen">
+        <div data-reveal="photo" className="frame relative aspect-[4/3] overflow-hidden bg-linen">
           <Image src={corner.url} alt={corner.altText} fill sizes={sizes} preload={priority} className="object-cover" />
           <Image
             src={front.url}
             alt=""
             fill
             sizes={sizes}
-            className="hidden object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:hover)]:block"
+            className="hidden object-cover opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:hover)]:block"
           />
         </div>
       </ViewTransition>

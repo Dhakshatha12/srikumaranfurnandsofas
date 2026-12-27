@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './motion.css';
 
 @theme {
   --color-*: initial;
@@ -8,6 +9,8 @@
   --color-teal-deep: #072428;
   --color-champagne: #e2bc74; /* text on teal only */
   --color-gold: #8a5d1e; /* gold text on ivory */
+  --color-thread: #c08b3e; /* fine lines and markers, never text */
+  --color-cover: #e6d9c0; /* lies over a photograph until it is reached */
   --color-walnut: #4b2b0a;
   --color-stone: #5b4a3e;
   --color-error: #9f2a1d;
@@ -96,14 +99,15 @@
     background: linear-gradient(var(--button-over), var(--button-over)) no-repeat left / 0% 100% var(--button);
     transition:
       background-size 0.5s var(--ease-settle),
-      color 0.25s;
+      color 0.25s,
+      transform 0.2s var(--ease-settle);
 
     &:hover {
       background-size: 100% 100%;
     }
 
     &:active {
-      transform: translateY(1px);
+      transform: scale(0.98);
     }
   }
 
@@ -183,6 +187,7 @@
 
   /* A panel that slides in from the side. */
   .drawer {
+    view-transition-name: drawer;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
     transition:
       translate 0.45s var(--ease-settle),
@@ -247,20 +252,6 @@
   }
 }
 
-/* A sofa's picture travels from the list to its own page. */
-::view-transition-group(.travel) {
-  animation-duration: 0.6s;
-  animation-timing-function: var(--ease-settle);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
-}
-
 /* The name inside a larger link. Its underline is drawn when the link is pointed at. */
 @utility link-title {
   width: fit-content;
@@ -273,17 +264,52 @@
   }
 }
 
+/* A line of links or choices. The line under each is drawn from the left, and stays under the chosen one. */
 @utility nav-link {
-  text-decoration: underline 1px transparent;
-  text-underline-offset: 0.5rem;
-  transition: text-decoration-color 0.2s;
+  position: relative;
+  transition: color 0.2s;
 
-  &:hover {
-    text-decoration-color: currentColor;
+  &::after {
+    position: absolute;
+    inset-inline: var(--inset, 0px);
+    top: calc(50% + min(0.85em, 1.6rem));
+    height: 1px;
+    background: currentColor;
+    content: '';
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s var(--ease-settle);
   }
 
-  &[aria-current] {
-    text-decoration-color: #c08b3e;
+  @media (hover: hover) {
+    &:hover::after {
+      transform: none;
+      transform-origin: left;
+    }
+  }
+
+  &:is([aria-current], [aria-pressed='true'], :has(:checked))::after {
+    background: var(--color-thread);
+    transform: none;
+    transform-origin: left;
+  }
+}
+
+/* A link in or beside a text. Pointed at, its line turns to gold thread and comes closer. */
+@utility text-link {
+  text-decoration: underline 1px currentColor;
+  text-underline-offset: 0.5rem;
+  transition:
+    text-decoration-color 0.25s,
+    text-decoration-thickness 0.25s,
+    text-underline-offset 0.35s var(--ease-settle);
+
+  @media (hover: hover) {
+    &:hover {
+      text-decoration-color: var(--color-thread);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.35rem;
+    }
   }
 }
 

@@ -1,0 +1,419 @@
+/*
+ * All movement on the site, built on one idea: cloth over a frame. A cover lifts off to open the site, covers lift off
+ * the photographs, and the next page is drawn across like fabric.
+ *
+ * Only transform, opacity and clip-path move, so nothing on the page is laid out again. Everything here is skipped for
+ * people who ask their device for less motion, and in print.
+ */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* The opening. The script in intro.tsx sets data-intro on the first page of a visit. */
+  :root[data-intro] {
+    --after-intro: 1.95s;
+  }
+
+  :root[data-intro='skip'] {
+    --after-intro: 0.15s;
+  }
+
+  :root:is([data-intro='play'], [data-intro='skip']) .intro {
+    display: grid;
+    animation: cover-lifts 0.8s 1.75s cubic-bezier(0.7, 0, 0.2, 1) both;
+  }
+
+  :root[data-intro='skip'] .intro {
+    animation-name: cover-lifts-now;
+    animation-duration: 0.5s;
+    animation-delay: 0s;
+  }
+
+  .intro::after {
+    animation: hem 0.8s 1.75s ease-out both;
+  }
+
+  .intro-spear {
+    animation: intro-spear 0.9s 0.1s var(--ease-settle) both;
+  }
+
+  .intro-s,
+  .intro-k {
+    animation: intro-letter 0.9s 0.45s var(--ease-settle) both;
+  }
+
+  .intro-k {
+    --from: 22%;
+  }
+
+  .intro-gold {
+    animation: appear 0.6s 1s ease-out both;
+  }
+
+  .intro-name {
+    animation: emerge 0.8s 0.8s var(--ease-settle) both;
+  }
+
+  .intro-rule {
+    animation: draw-across 0.8s 0.9s var(--ease-settle) both;
+  }
+
+  .intro-trade {
+    animation: appear 0.5s 1.15s ease-out both;
+  }
+
+  /* What stands at the top of a page arrives with it. */
+  .enter {
+    animation: rise 0.9s calc(var(--after-intro, 0.1s) + var(--wait, 0.12s)) var(--ease-settle) backwards;
+  }
+
+  .enter-heading {
+    animation: emerge 1s calc(var(--after-intro, 0.1s) + var(--wait, 0s)) var(--ease-settle) backwards;
+  }
+
+  .enter-picture {
+    animation: settle 1.8s calc(var(--after-intro, 0.1s) - 0.1s) var(--ease-settle) backwards;
+  }
+
+  /*
+   * What stands further down arrives when it is reached. reveals.tsx sets data-shown, and only for what is still below
+   * the screen, so nothing is ever hidden when scripts do not run.
+   */
+  [data-reveal][data-shown='no']:not([data-reveal='photo'], [data-reveal='drawing']) {
+    opacity: 0;
+  }
+
+  [data-reveal][data-shown='yes'] {
+    animation: rise 0.9s var(--wait, 0s) var(--ease-settle) backwards;
+  }
+
+  [data-reveal='heading'][data-shown='yes'] {
+    animation-name: emerge;
+  }
+
+  [data-reveal='photo'][data-shown='yes'] {
+    animation: none;
+
+    & > img {
+      animation: settle 1.5s var(--wait, 0s) var(--ease-settle) backwards;
+    }
+  }
+
+  [data-reveal='photo']:is([data-shown='no'], [data-shown='yes'])::after {
+    position: absolute;
+    inset: 0 0 -2px;
+    border-bottom: 2px solid var(--color-thread);
+    background: var(--color-cover);
+    content: '';
+  }
+
+  [data-reveal='photo'][data-shown='yes']::after {
+    animation: cover-off 1.1s var(--wait, 0s) cubic-bezier(0.7, 0, 0.2, 1) both;
+  }
+
+  [data-reveal='drawing'][data-shown='no'] > * {
+    opacity: 0;
+  }
+
+  [data-reveal='drawing'][data-shown='yes'] {
+    animation: none;
+
+    & .trace {
+      animation: trace 1.4s var(--turn, 0s) cubic-bezier(0.5, 0, 0.2, 1) backwards;
+    }
+
+    & .mark {
+      animation: appear 0.4s var(--turn, 0s) backwards;
+    }
+  }
+
+  /* A wide photograph moves a little slower than the page. Browsers without scroll timelines show it still. */
+  @supports (animation-timeline: --photo) {
+    .drift {
+      view-timeline: --photo;
+
+      & > img,
+      &[data-shown='yes'] > img {
+        scale: 1.12;
+        animation: drift linear both;
+        animation-timeline: --photo;
+      }
+    }
+
+    @media (hover: hover) {
+      .group:hover .drift > img {
+        scale: 1.16;
+      }
+    }
+  }
+
+  /* Said again whenever its key changes: a size, a shape, a message. */
+  .changed {
+    animation: rise-little 0.4s var(--ease-settle) backwards;
+  }
+
+  .fade-in {
+    animation: appear 0.5s ease-out backwards;
+  }
+
+  .drawer[open] .unfold {
+    animation: from-side 0.6s calc(0.12s + var(--place, 0) * 0.05s) var(--ease-settle) backwards;
+  }
+
+  /* A floor plan draws itself again when it is pointed at. */
+  @media (hover: hover) {
+    :is(a, label):hover .plan {
+      animation: trace 0.9s cubic-bezier(0.5, 0, 0.2, 1);
+    }
+  }
+
+  /* From page to page. Going on, the next page is drawn in from the right. Going back, from the left. */
+  ::view-transition-old(.page-off) {
+    animation: slip 0.6s cubic-bezier(0.65, 0, 0.15, 1) both;
+  }
+
+  ::view-transition-new(.page-on) {
+    animation: drawn-in 0.6s cubic-bezier(0.65, 0, 0.15, 1) both;
+  }
+
+  ::view-transition-old(.page-off-back) {
+    --slip: 5rem;
+    animation: slip 0.6s cubic-bezier(0.65, 0, 0.15, 1) both;
+  }
+
+  ::view-transition-new(.page-back) {
+    --hidden: inset(0 100% 0 0);
+    animation: drawn-in 0.6s cubic-bezier(0.65, 0, 0.15, 1) both;
+  }
+}
+
+/* Clicks still reach the page while it changes. */
+::view-transition {
+  pointer-events: none;
+}
+
+/* The header, and a menu that is closing, stay above the pages that change beneath them. */
+::view-transition-group(site-header),
+::view-transition-group(drawer) {
+  z-index: 1;
+  animation: none;
+}
+
+::view-transition-group(drawer) {
+  z-index: 2;
+}
+
+::view-transition-old(site-header),
+::view-transition-old(drawer) {
+  display: none;
+}
+
+::view-transition-new(site-header),
+::view-transition-new(drawer) {
+  animation: none;
+}
+
+/* A sofa's picture travels from the list to its own page. */
+::view-transition-group(.travel) {
+  animation-duration: 0.6s;
+  animation-timing-function: var(--ease-settle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@layer components {
+  /* The cover over the whole site. Its lower edge bows as it is lifted. */
+  .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: none;
+    place-items: center;
+    background: var(--color-teal-deep);
+    color: var(--color-ivory);
+
+    &::after {
+      position: absolute;
+      inset: auto -10% -4rem;
+      z-index: -1;
+      height: 8rem;
+      border-bottom: 2px solid var(--color-thread);
+      border-radius: 50%;
+      background: inherit;
+      content: '';
+    }
+  }
+
+  /* A picture that comes closer inside its frame when its link is pointed at. */
+  .frame > img {
+    transition:
+      scale 1.2s var(--ease-settle),
+      opacity 0.5s;
+  }
+
+  @media (hover: hover) {
+    .group:hover .frame > img,
+    .frame.group:hover > img {
+      scale: 1.04;
+    }
+  }
+
+  .group:focus-visible .frame > img,
+  .frame.group:focus-visible > img {
+    scale: 1.04;
+  }
+
+  /* A choice is covered with cloth, the way the buttons are. */
+  .cloth {
+    background-image: linear-gradient(var(--color-teal), var(--color-teal));
+    background-repeat: no-repeat;
+    background-position: left;
+    background-size: 0% 100%;
+    transition:
+      background-size 0.45s var(--ease-settle),
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+
+    &:has(:checked) {
+      background-size: 100% 100%;
+      color: var(--color-ivory);
+    }
+  }
+
+  .swatch {
+    transition: scale 0.35s var(--ease-settle);
+
+    @media (hover: hover) {
+      :is(a, label):hover > & {
+        scale: 0.88;
+      }
+    }
+
+    :is(a, label):active > & {
+      scale: 0.8;
+    }
+  }
+}
+
+@keyframes cover-lifts {
+  to {
+    transform: translateY(calc(-100% - 5rem));
+  }
+}
+
+/* The same movement under a second name, because changing the name is what starts it again. */
+@keyframes cover-lifts-now {
+  to {
+    transform: translateY(calc(-100% - 5rem));
+  }
+}
+
+@keyframes hem {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes intro-spear {
+  from {
+    opacity: 0;
+    transform: translateY(-16%);
+  }
+}
+
+@keyframes intro-letter {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from, -22%));
+  }
+}
+
+@keyframes draw-across {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+}
+
+@keyframes rise-little {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+}
+
+@keyframes from-side {
+  from {
+    opacity: 0;
+    transform: translateX(2rem);
+  }
+}
+
+/* Comes up from behind its own lower edge. The spare room is for the tails of letters such as g. */
+@keyframes emerge {
+  from {
+    clip-path: inset(-20% -5% 100%);
+    transform: translateY(100%);
+  }
+  to {
+    clip-path: inset(-20% -5% -25%);
+  }
+}
+
+@keyframes settle {
+  from {
+    scale: 1.1;
+  }
+}
+
+@keyframes cover-off {
+  to {
+    transform: translateY(-101%);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(-5%);
+  }
+  to {
+    transform: translateY(5%);
+  }
+}
+
+/* For lines with pathLength 1. */
+@keyframes trace {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes slip {
+  to {
+    transform: translateX(var(--slip, -5rem));
+  }
+}
+
+@keyframes drawn-in {
+  from {
+    clip-path: var(--hidden, inset(0 0 0 100%));
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

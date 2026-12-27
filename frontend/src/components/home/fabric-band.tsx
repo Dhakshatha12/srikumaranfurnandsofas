@@ -51,7 +51,7 @@ export function FabricBand({ materials }: { materials: PicturedMaterial[] }) {
           ))}
       </div>
       <div className="bg-ivory px-5 py-14 sm:px-12 md:ml-[max(0rem,(100vw-86rem)/2)] md:w-[27rem] md:py-16">
-        <h2 id="fabrics" className="type-title">
+        <h2 id="fabrics" data-reveal="heading" className="type-title">
           Then choose how it feels
         </h2>
         <fieldset className="mt-8">
@@ -60,7 +60,7 @@ export function FabricBand({ materials }: { materials: PicturedMaterial[] }) {
             <label
               key={slug}
               onPointerEnter={() => prepare(slug)}
-              className="flex min-h-12 cursor-pointer items-center type-option text-stone transition-colors duration-200 hover:text-teal has-checked:text-teal has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-teal"
+              className="relative flex min-h-12 cursor-pointer items-center type-option text-stone transition-colors duration-200 hover:text-teal has-checked:text-teal has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-teal"
             >
               <input
                 type="radio"
@@ -75,26 +75,28 @@ export function FabricBand({ materials }: { materials: PicturedMaterial[] }) {
               />
               <span
                 aria-hidden="true"
-                className="h-px w-0 bg-gold transition-[width,margin] duration-300 ease-settle peer-checked:mr-4 peer-checked:w-10"
+                className="absolute left-0 h-px w-10 origin-left scale-x-0 bg-gold transition-[scale] duration-400 ease-settle peer-checked:scale-x-100"
               />
-              {name}
+              <span className="transition-[translate] duration-400 ease-settle peer-checked:translate-x-14">{name}</span>
             </label>
           ))}
         </fieldset>
         <div aria-live="polite" className="mt-8 min-h-36 text-stone">
-          {material.description && <p>{material.description}</p>}
-          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-            {material.variants.map((variant) => (
-              <li key={variant.id} className="flex items-center gap-2">
-                <span
-                  aria-hidden="true"
-                  className="size-6 border border-teal/20"
-                  style={{ backgroundColor: variant.swatchHex }}
-                />
-                {variant.name}
-              </li>
-            ))}
-          </ul>
+          <div key={material.slug} className="changed">
+            {material.description && <p>{material.description}</p>}
+            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+              {material.variants.map((variant) => (
+                <li key={variant.id} className="flex items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="size-6 border border-teal/20"
+                    style={{ backgroundColor: variant.swatchHex }}
+                  />
+                  {variant.name}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
         <TextLink href="/materials">Compare the fabrics</TextLink>
       </div>
