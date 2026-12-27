@@ -1,7 +1,7 @@
 import { expect, type Page, test } from '@playwright/test';
 
 const PHOTO = '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="3"/>';
-test.beforeEach(({ page }) => page.route(/_next\/image\?url=https/, (route) => route.fulfill({ contentType: 'image/svg+xml', body: PHOTO })));
+test.beforeEach(({ page }) => page.route('https://demo.supabase.co/**', (route) => route.fulfill({ contentType: 'image/svg+xml', body: PHOTO })));
 
 const PHONE = { width: 390, height: 844 };
 const pages = ['/', '/sofas', '/sofas/corner-sofa', '/sofas/test-model', '/sofas/category/l-shaped', '/visualiser', '/materials', '/creations', '/creations/test-creation', '/about', '/contact', '/no-such-page'];

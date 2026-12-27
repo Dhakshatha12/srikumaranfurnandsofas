@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { pictureWidths } from './src/lib/picture-sizes';
 
 /** Next.js needs its own inline scripts, so scripts are not restricted here. That would take a nonce on every request. */
 const security = {
@@ -11,8 +12,10 @@ const security = {
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
-    formats: ['image/avif', 'image/webp'],
-    remotePatterns: [{ protocol: 'https', hostname: '*.supabase.co', pathname: '/storage/v1/object/public/**' }],
+    loader: 'custom',
+    loaderFile: './src/lib/picture-sizes.ts',
+    imageSizes: pictureWidths.slice(0, 1),
+    deviceSizes: pictureWidths.slice(1),
   },
   headers: () => [{ source: '/:path*', headers: Object.entries(security).map(([key, value]) => ({ key, value })) }],
 };
