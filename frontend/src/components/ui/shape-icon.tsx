@@ -13,7 +13,7 @@ const plans: Record<ShapeSlug, string> = {
 export function ShapeIcon({ shape, className = '' }: { shape: ShapeSlug; className?: string }) {
   return (
     <svg viewBox="0 0 48 36" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" aria-hidden="true" className={className}>
-      <path d={plans[shape]} />
+      <path d={plans[shape]} pathLength={1} className="plan" />
     </svg>
   );
 }

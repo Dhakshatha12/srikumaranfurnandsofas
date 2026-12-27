@@ -40,7 +40,7 @@ export function Catalogue({ items, offered, shape: fixedShape }: CatalogueProps)
     window.history.replaceState(null, '', next.size ? `${pathname}?${next}` : pathname);
   };
   const option =
-    'cursor-pointer transition-colors duration-200 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-teal';
+    'cursor-pointer has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-teal';
 
   return (
     <>
@@ -52,7 +52,7 @@ export function Catalogue({ items, offered, shape: fixedShape }: CatalogueProps)
               {[null, ...offered].map((slug) => (
                 <label
                   key={slug ?? 'all'}
-                  className={`${option} flex min-h-20 flex-col items-center justify-end gap-1 px-1 pb-2 text-center text-sm text-stone sm:px-3 sm:text-base hover:text-teal has-checked:bg-teal has-checked:text-ivory sm:min-w-28`}
+                  className={`${option} cloth flex min-h-20 flex-col items-center justify-end gap-1 px-1 pb-2 text-center text-sm text-stone sm:px-3 sm:text-base not-has-checked:hover:text-teal has-checked:text-ivory sm:min-w-28`}
                 >
                   <input type="radio" name={`${name}-shape`} checked={shape === slug} onChange={() => set('shape', slug)} className="sr-only" />
                   {slug ? <ShapeIcon shape={slug} className="h-8" /> : <EveryShape />}
@@ -69,7 +69,7 @@ export function Catalogue({ items, offered, shape: fixedShape }: CatalogueProps)
               {[null, ...inFabrics].map((slug) => (
                 <label
                   key={slug ?? 'all'}
-                  className={`${option} flex min-h-11 min-w-11 items-center underline-offset-8 hover:underline has-checked:underline has-checked:decoration-gold`}
+                  className={`${option} flex min-h-11 min-w-11 items-center nav-link`}
                 >
                   <input type="radio" name={`${name}-fabric`} checked={fabric === slug} onChange={() => set('fabric', slug)} className="sr-only" />
                   {slug ? fabrics[slug].name : 'Any fabric'}
@@ -78,7 +78,9 @@ export function Catalogue({ items, offered, shape: fixedShape }: CatalogueProps)
             </div>
           </fieldset>
           <p role="status" className="text-stone tabular-nums">
-            {shown.length === 1 ? '1 design' : `${shown.length} designs`}
+            <span key={shown.length} className="changed inline-block">
+              {shown.length === 1 ? '1 design' : `${shown.length} designs`}
+            </span>
           </p>
         </div>
       </div>

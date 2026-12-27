@@ -6,15 +6,15 @@ import { NavLink } from './nav-link';
 
 export async function SiteFooter() {
   const { contact, foundedYear } = await getSiteContent();
-  const link = 'inline-flex min-h-11 items-center underline-offset-8 hover:underline';
+  const link = 'inline-flex min-h-11 items-center nav-link';
 
   return (
     <footer className="bg-teal-deep text-ivory">
       <div className="shell grid gap-14 py-20 md:grid-cols-12">
-        <div className="md:col-span-12 lg:col-span-6">
+        <div data-reveal className="md:col-span-12 lg:col-span-6">
           <Logo on="dark" size="large" foundedYear={foundedYear} />
         </div>
-        <nav aria-label="Footer" className="md:col-span-5 lg:col-span-2">
+        <nav aria-label="Footer" data-reveal className="md:col-span-5 lg:col-span-2">
           <ul>
             {navigation.map(({ href, label }) => (
               <li key={href}>
@@ -25,7 +25,7 @@ export async function SiteFooter() {
             ))}
           </ul>
         </nav>
-        <address className="not-italic md:col-span-7 lg:col-span-4">
+        <address data-reveal className="not-italic md:col-span-7 lg:col-span-4">
           {contact.addressLines.map((line) => (
             <span key={line} className="block">
               {line}

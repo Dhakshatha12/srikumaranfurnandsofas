@@ -91,7 +91,7 @@ export function SofaView({ label, poster, className = '', ...scene }: SofaViewPr
       {state === 'failed' && (
         <div role="status" className={`${note} bottom-0 flex flex-wrap items-center justify-between gap-x-6`}>
           <p className="py-3">3D did not load, so this is a still picture. Every choice still works.</p>
-          <button type="button" onClick={() => load(attempt + 1)} className="min-h-12 font-medium text-teal underline decoration-1 underline-offset-8">
+          <button type="button" onClick={() => load(attempt + 1)} className="min-h-12 font-medium text-teal text-link">
             Try 3D again
           </button>
         </div>

@@ -14,6 +14,7 @@ function Tile({ shape, large = false }: { shape: Shape; large?: boolean }) {
       <Photo
         image={large ? pictures.corner : designPicture(design, 'corner')}
         sizes={large ? '100vw' : '(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 90vw'}
+        drift={large}
         className={large ? 'aspect-[4/3] md:aspect-[2/1]' : 'aspect-[4/3]'}
       />
       <h3 className="mt-4 type-title link-title">{shape.name}</h3>
@@ -28,7 +29,7 @@ export function Shapes({ shapes }: { shapes: Shape[] }) {
   return (
     <section aria-labelledby="shapes" className="shell section-space">
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-        <h2 id="shapes" className="type-heading">
+        <h2 id="shapes" data-reveal="heading" className="type-heading">
           Start with the shape
         </h2>
         <TextLink href="/sofas">See every design</TextLink>
@@ -43,9 +44,9 @@ export function Shapes({ shapes }: { shapes: Shape[] }) {
           </li>
         ))}
         {others.length % 3 === 2 && (
-          <li className="flex flex-col justify-between gap-8 bg-teal p-8 text-ivory sm:col-span-2 lg:col-span-1">
+          <li data-reveal className="flex flex-col justify-between gap-8 bg-teal p-8 text-ivory sm:col-span-2 lg:col-span-1">
             <p className="type-title">Not one of these? Send us a photo or a sketch.</p>
-            <SiteLink href="/contact" className="w-fit underline decoration-champagne decoration-1 underline-offset-8 hover:decoration-2">
+            <SiteLink href="/contact" className="inline-flex min-h-11 w-fit items-center text-link">
               Talk to us
             </SiteLink>
           </li>

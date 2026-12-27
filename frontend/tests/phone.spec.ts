@@ -1,6 +1,8 @@
 import { expect, type Page, test } from '@playwright/test';
 
-const PHOTO = '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="3"/>';
+const PHOTO = '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200"/>';
+// The opening has its own tests (motion.spec.ts).
+test.beforeEach(({ page }) => page.addInitScript(() => sessionStorage.setItem('sk-intro', '1')));
 test.beforeEach(({ page }) => page.route('https://demo.supabase.co/**', (route) => route.fulfill({ contentType: 'image/svg+xml', body: PHOTO })));
 
 const PHONE = { width: 390, height: 844 };

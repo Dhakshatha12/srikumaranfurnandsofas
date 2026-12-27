@@ -95,7 +95,7 @@ export function EnquiryDialog({ whatsappNumber, subject, choices, path, referenc
             <h2 id={`${id}-title`} className="type-title">
               Ask about this sofa
             </h2>
-            <button type="button" onClick={() => dialog.current?.close()} className="-mt-1.5 -mr-3 min-h-12 px-3 font-medium">
+            <button type="button" onClick={() => dialog.current?.close()} className="-mt-1.5 -mr-3 min-h-12 px-3 font-medium nav-link [--inset:0.75rem]">
               Close
             </button>
           </div>

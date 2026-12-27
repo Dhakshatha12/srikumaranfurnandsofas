@@ -15,7 +15,7 @@ export async function SiteHeader() {
   return (
     <HeaderFrame>
       <div className="shell flex h-20 items-center justify-between gap-8 lg:h-24">
-        <SiteLink href="/">
+        <SiteLink href="/" className="group">
           <Logo on="light" foundedYear={foundedYear} />
           <span className="sr-only">, home</span>
         </SiteLink>

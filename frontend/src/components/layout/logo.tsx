@@ -23,7 +23,7 @@ export function Logo({ on, size = 'small', foundedYear }: LogoProps) {
         width={993}
         height={1422}
         unoptimized
-        className={`w-auto ${large ? 'h-24 sm:h-32' : 'h-12 sm:h-14'}`}
+        className={`w-auto transition-transform duration-600 ease-settle group-hover:scale-105 ${large ? 'h-24 sm:h-32' : 'h-12 sm:h-14'}`}
       />
       <span className="flex flex-col whitespace-nowrap">
         <span

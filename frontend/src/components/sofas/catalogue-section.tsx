@@ -28,7 +28,7 @@ export function CatalogueSection({ offered, models, shape }: CatalogueSectionPro
     <>
       {models.length > 0 && (
         <section aria-labelledby="models" className="shell pb-20">
-          <h2 id="models" className="type-title">
+          <h2 id="models" data-reveal="heading" className="type-title">
             Sofas we have photographed
           </h2>
           <ul className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -42,7 +42,7 @@ export function CatalogueSection({ offered, models, shape }: CatalogueSectionPro
       )}
       <section aria-labelledby="designs" className="shell pb-28">
         <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-2">
-          <h2 id="designs" className="type-title">
+          <h2 id="designs" data-reveal="heading" className="type-title">
             Designs to start from
           </h2>
           <p className="max-w-[34rem] text-stone">Drawn in 3D, not photographed. Any of them can change size, shape and fabric.</p>

@@ -20,14 +20,14 @@ const map = [
 export default async function ContactPage() {
   const { contact, whatsappNumber } = await getSiteContent();
   const enquiry = getEnquiryLink(whatsappNumber);
-  const link = 'inline-flex min-h-12 items-center underline decoration-1 underline-offset-8 hover:decoration-gold hover:decoration-2';
+  const link = 'inline-flex min-h-12 items-center text-link';
 
   return (
     <>
       <div className="shell pt-14 pb-24 md:pt-20">
-        <h1 className="max-w-[14ch] type-page">Talk to us about a sofa</h1>
+        <h1 className="enter-heading max-w-[14ch] type-page">Talk to us about a sofa</h1>
         <div className="mt-14 grid gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-12">
-          <section aria-labelledby="reach" className="lg:col-span-4">
+          <section aria-labelledby="reach" className="enter lg:col-span-4">
             <h2 id="reach" className="type-title">
               Call or write
             </h2>
@@ -43,7 +43,7 @@ export default async function ContactPage() {
               {enquiry.external && <EnquiryButton link={enquiry} tone="teal" />}
             </div>
           </section>
-          <section aria-labelledby="visit" className="lg:col-span-4">
+          <section aria-labelledby="visit" className="enter [--wait:0.2s] lg:col-span-4">
             <h2 id="visit" className="type-title">
               Visit us
             </h2>
@@ -65,7 +65,7 @@ export default async function ContactPage() {
               ))}
             </ul>
           </section>
-          <section aria-labelledby="hours" className="md:col-span-2 lg:col-span-4">
+          <section aria-labelledby="hours" className="enter [--wait:0.28s] md:col-span-2 lg:col-span-4">
             <h2 id="hours" className="mb-5 type-title">
               Opening hours
             </h2>

@@ -35,13 +35,13 @@ export default async function CategoryPage(props: Props) {
           <BackLink href="/sofas" className="mb-6 text-stone hover:text-teal">
             All sofas
           </BackLink>
-          <h1 className="type-page">{shape.title}</h1>
-          <p className="mt-6 max-w-[36rem] text-lead text-stone">
+          <h1 className="enter-heading type-page">{shape.title}</h1>
+          <p className="enter mt-6 max-w-[36rem] text-lead text-stone">
             {shape.description} The design tool draws them from {width.min} to {width.max} cm wide
             {side && `, with sides from ${side.min} to ${side.max} cm`}.
           </p>
         </div>
-        <div className="md:col-span-4 md:justify-self-end">
+        <div className="enter [--wait:0.2s] md:col-span-4 md:justify-self-end">
           <ButtonLink href={`/visualiser?${designToQuery(startingDesign(shape.slug))}`} tone="teal">
             Design one in 3D
           </ButtonLink>
@@ -49,10 +49,10 @@ export default async function CategoryPage(props: Props) {
       </section>
       <CatalogueSection offered={[shape.slug]} models={models} shape={shape.slug} />
       <nav aria-label="Other shapes" className="shell pb-28">
-        <h2 className="type-title">Other shapes</h2>
+        <h2 data-reveal="heading" className="type-title">Other shapes</h2>
         <ul className="mt-6 grid grid-cols-2 gap-x-8 sm:grid-cols-3 lg:grid-cols-5">
           {others.map(({ slug, name }) => (
-            <li key={slug} className="border-t border-teal/25">
+            <li key={slug} data-reveal className="border-t border-teal/25">
               <SiteLink href={`/sofas/category/${slug}`} className="group flex min-h-20 items-center gap-4 py-4">
                 <ShapeIcon shape={slug} className="h-8 text-gold" />
                 <span className="link-title">{name}</span>

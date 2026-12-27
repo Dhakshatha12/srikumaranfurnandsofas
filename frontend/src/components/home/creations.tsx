@@ -10,7 +10,7 @@ export function Creations({ projects }: { projects: CustomerProject[] }) {
     <section aria-labelledby="creations" className="shell section-space">
       <GoldRule />
       <div className="mt-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-        <h2 id="creations" className="max-w-[16ch] type-heading">
+        <h2 id="creations" data-reveal="heading" className="max-w-[16ch] type-heading">
           Sofas we have made for people
         </h2>
         <TextLink href="/creations">See our creations</TextLink>

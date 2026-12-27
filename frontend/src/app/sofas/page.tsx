@@ -15,8 +15,8 @@ export default async function SofasPage() {
   return (
     <>
       <section className="shell pt-14 pb-14 md:pt-20">
-        <h1 className="type-page">Sofas</h1>
-        <p className="mt-6 max-w-[36rem] text-lead text-stone">Pick one that is close to what you have in mind. We make it to fit your room.</p>
+        <h1 className="enter-heading type-page">Sofas</h1>
+        <p className="enter mt-6 max-w-[36rem] text-lead text-stone">Pick one that is close to what you have in mind. We make it to fit your room.</p>
       </section>
       <CatalogueSection offered={shapes.map(({ slug }) => slug)} models={models} />
       <EnquiryBand enquiry={getEnquiryLink(whatsappNumber)} />
